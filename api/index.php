@@ -14,6 +14,13 @@ $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $uri = rawurldecode($uri);
 $uri = ltrim($uri, '/');
 
+// Block hidden dotfiles/dotfolders (.git, .agent, .env, etc.)
+if ($uri !== '' && preg_match('#(^|/)\.#', $uri)) {
+    http_response_code(403);
+    echo "403 Forbidden";
+    exit;
+}
+
 if ($uri === '' || $uri === 'index.php') {
     $_SERVER['PHP_SELF'] = '/index.php';
     $_SERVER['SCRIPT_NAME'] = '/index.php';

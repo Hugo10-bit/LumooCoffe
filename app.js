@@ -240,22 +240,22 @@
     if (notif === 'edit_sukses') {
       Toast.fire({
         icon: 'success',
-        title: 'Perubahan data berhasil disimpan! ✨'
+        title: 'Perubahan data berhasil disimpan.'
       });
     } else if (notif === 'tambah_sukses') {
       Toast.fire({
         icon: 'success',
-        title: 'Data baru berhasil ditambahkan! 🎉'
+        title: 'Data baru berhasil ditambahkan.'
       });
     } else if (notif === 'hapus_sukses') {
       Toast.fire({
         icon: 'success',
-        title: 'Data berhasil dihapus! 🗑️'
+        title: 'Data berhasil dihapus.'
       });
     } else if (notif === 'password_sukses') {
       Toast.fire({
         icon: 'success',
-        title: 'Password akun berhasil diperbarui! 🔒'
+        title: 'Password akun berhasil diperbarui.'
       });
     } else if (notif === 'demo_mode') {
       Swal.fire({
@@ -531,11 +531,26 @@
     });
   }
 
+  function initSliderA11y() {
+    document.querySelectorAll('.dots .dot').forEach((dot, idx) => {
+      dot.setAttribute('role', 'button');
+      dot.setAttribute('tabindex', '0');
+      dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+      dot.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          dot.click();
+        }
+      });
+    });
+  }
+
   function init() {
     initScrollReveal();
     initSmoothScroll();
     initPageTransitions();
     initNavbar();
+    initSliderA11y();
     initMenuUrlFilter();
     initAdminSidebar();
     initNotifications();

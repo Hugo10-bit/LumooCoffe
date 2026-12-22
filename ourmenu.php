@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Our Menus - Lumoo Coffee</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>" />
+  <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>" />
   <style>
     /* ============================
        OUR MENU PAGE — THEME
@@ -184,7 +184,7 @@
 
     .menu-card-body .card-desc {
       font-size: 13px;
-      color: #7a6555;
+      color: #5c4a3e;
       line-height: 1.55;
       margin: 0;
       flex: 1;
@@ -207,7 +207,7 @@
       display: inline-block;
       padding: 5px 12px;
       background: #f0e6d8;
-      color: #7a5030;
+      color: #5a381d;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
@@ -320,17 +320,18 @@
       <li><a href="contact.php"  class="<?= $current=='contact.php'  ? 'active' : '' ?>">Contact</a></li>
     </ul>
 
-    <a href="login.php" class="nav-user">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2">
+    <a href="login.php" class="nav-user" aria-label="Login">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
         <circle cx="12" cy="7" r="4"/>
       </svg>
     </a>
   </nav>
 
+  <main>
   <!-- hero -->
   <section class="menu-hero">
-    <img src="img/Bannerourmenu.jpeg" alt="A Cup For Every Mood">
+    <img src="img/Bannerourmenu.jpeg" alt="A Cup For Every Mood" fetchpriority="high" decoding="async">
   </section>
 
   <!-- posters -->
@@ -338,11 +339,11 @@
     <div class="poster-row">
       <!-- light version -->
       <div class="poster">
-        <img src="img/menu.jpeg" alt="Lumoo Coffee Menu - Light">
+        <img src="img/menu.jpeg" alt="Lumoo Coffee Menu - Light" loading="lazy" decoding="async">
       </div>
       <!-- Dark version -->
       <div class="poster dark">
-        <img src="img/menu.jpeg" alt="Lumoo Coffee Menu - Dark">
+        <img src="img/menu.jpeg" alt="Lumoo Coffee Menu - Dark" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -379,9 +380,9 @@
               style="animation-delay: <?php echo $delay * 0.07 ?>s">
               <div class="menu-card-img">
                 <?php if(!empty($p['product_image'])): ?>
-                  <img src="produk/<?php echo htmlspecialchars($p['product_image']) ?>" alt="<?php echo htmlspecialchars($p['product_name']) ?>">
+                  <img src="produk/<?php echo htmlspecialchars($p['product_image']) ?>" alt="<?php echo htmlspecialchars($p['product_name']) ?>" loading="lazy" decoding="async">
                 <?php else: ?>
-                  <img src="img/menu.jpeg" alt="<?php echo htmlspecialchars($p['product_name']) ?>">
+                  <img src="img/menu.jpeg" alt="<?php echo htmlspecialchars($p['product_name']) ?>" loading="lazy" decoding="async">
                 <?php endif; ?>
               </div>
               <div class="menu-card-body">
@@ -403,6 +404,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <script>
     const filterBar  = document.getElementById('filter-bar');
@@ -487,6 +489,6 @@
       <p>&copy; 2026 Lumoo Coffee &nbsp; All Rights Reserved.</p>
     </div>
   </footer>
-  <script src="app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="app.js?v=<?php echo filemtime('app.js'); ?>" defer></script>
 </body>
 </html>

@@ -5,7 +5,8 @@
   --brown-bs: #4d3228;
   --brown-dk: #5A3E28;
   --cream: #F5EDD8;
-  --cream-dk: #715A5A;
+  --cream-dk: #5c4a3e;
+  --muted-ink: #5c4a3e;
   --red: #E63312;
   --black: #221f1f;
   --white: #ffffff;
@@ -18,6 +19,62 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+::selection {
+  background: var(--cream);
+  color: var(--brown-bs);
+}
+
+/* Base accessible interaction & keyboard focus (WCAG AA + anti-slop R-32/R-39) */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 3px;
+}
+
+input, textarea, select {
+  caret-color: var(--brown-bs);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.p-price,
+.menu-card-price,
+.stat h3 {
+  font-variant-numeric: tabular-nums;
 }
 
 @view-transition {
@@ -1017,11 +1074,12 @@ body.auth-page {
   transition: border-color 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
 }
 
-.auth-form-group input::placeholder { color: #a0a0a0; }
+.auth-form-group input::placeholder { color: #6f6259; }
 .auth-form-group input:focus {
-  outline: none;
+  outline: 2px solid #4f3b33;
+  outline-offset: 1px;
   border-color: #4f3b33;
-  box-shadow: 0 0 0 3px rgba(79, 59, 51, 0.12);
+  box-shadow: 0 0 0 3px rgba(79, 59, 51, 0.14);
 }
 
 .auth-btn {
@@ -1203,7 +1261,21 @@ body.auth-page {
   .ft-col a {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    min-height: 44px;
+  }
+  .nav-user {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hamburger {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 

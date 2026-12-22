@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lumoo Coffee - Location</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>" />
+  <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>" />
   <style>
     /* HERO: Image Banner */
     .location-hero {
@@ -45,17 +45,18 @@
       <li><a href="contact.php"  class="<?= $current=='contact.php'  ? 'active' : '' ?>">Contact</a></li>
     </ul>
 
-    <a href="login.php" class="nav-user">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2">
+    <a href="login.php" class="nav-user" aria-label="Login">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
         <circle cx="12" cy="7" r="4"/>
       </svg>
     </a>
   </nav>
 
+  <main>
   <!-- location hero -->
   <section class="location-hero">
-    <img src="img/Bannerlocation.png" alt="Coffee Shops Illustration">
+    <img src="img/Bannerlocation.png" alt="Lumoo Coffee Locations" fetchpriority="high" decoding="async">
   </section>
 
   <!-- location area -->
@@ -93,9 +94,10 @@
   <!-- location promo -->
   <section class="location-promo">
     <div class="location-promo-image">
-      <img src="img/Bannerfooterlocation.jpeg" alt="Cup of coffee" />
+      <img src="img/Bannerfooterlocation.jpeg" alt="Cup of coffee" loading="lazy" decoding="async" />
     </div>
   </section>
+  </main>
 
   <!-- footer -->
   <footer class="footer">
@@ -134,6 +136,6 @@
       <p>&copy; 2026 Lumoo Coffee &nbsp; All Rights Reserved.</p>
     </div>
   </footer>
-  <script src="app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="app.js?v=<?php echo filemtime('app.js'); ?>" defer></script>
 </body>
 </html>

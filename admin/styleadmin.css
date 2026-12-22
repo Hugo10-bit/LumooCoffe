@@ -5,12 +5,35 @@
   --sidebar-bg: #2a1f18;
   --sidebar-hover: #3d2d23;
   --text-main: #2c3e50;
-  --text-muted: #7f8c8d;
+  --text-muted: #5a524c;
   --primary: #8e6c4e;
   --primary-dark: #664d36;
-  --card-bg: rgba(255,255,255,0.9);
-  --card-shadow: 0 10px 30px rgba(0,0,0,0.03);
-  --border-color: #ecf0f1;
+  --card-bg: rgba(255,255,255,0.94);
+  --card-shadow: 0 8px 24px rgba(42,31,24,0.05);
+  --border-color: #e6dfd7;
+}
+
+::selection {
+  background: #f2e5d5;
+  color: #2a1f18;
+}
+
+a[href],
+button:not(:disabled),
+select:not(:disabled),
+label[for],
+[role="button"] {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
+}
+
+.price-text,
+.card-info h3 {
+  font-variant-numeric: tabular-nums;
 }
 
 @view-transition {

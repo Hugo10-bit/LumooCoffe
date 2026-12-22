@@ -61,7 +61,7 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
             <div class="dashboard-hero">
                 <div class="hero-content">
                     <div class="hero-badge"><i class="fas fa-mug-hot"></i> Coffee Shop Control Center</div>
-                    <h2>Welcome back, <?php echo $admin_display_name; ?>! ☕</h2>
+                    <h2>Welcome back, <?php echo $admin_display_name; ?></h2>
                     <p>Manage your artisan coffee menus, update pricing, track customer messages, and curate homepage bestsellers from one place.</p>
                     <div class="hero-actions">
                         <a href="produk_tambah.php" class="hero-btn hero-btn-primary"><i class="fas fa-plus"></i> Add Product</a>
@@ -87,7 +87,7 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
                         <h3><?php echo $total_products; ?></h3>
                         <div class="card-footer-info">
                             <span class="badge-success"><i class="fas fa-check-circle"></i> 100% Active</span>
-                            <a href="produk_data.php" class="card-link">Manage →</a>
+                            <a href="produk_data.php" class="card-link">Manage</a>
                         </div>
                     </div>
                 </div>
@@ -102,7 +102,7 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
                         <h3><?php echo $total_categories; ?></h3>
                         <div class="card-footer-info">
                             <span class="badge-neutral">Coffee & Treats</span>
-                            <a href="kategori_data.php" class="card-link">View All →</a>
+                            <a href="kategori_data.php" class="card-link">View All</a>
                         </div>
                     </div>
                 </div>
@@ -117,7 +117,7 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
                         <h3><?php echo $total_bestsellers; ?> <span class="max-badge">/ 4</span></h3>
                         <div class="card-footer-info">
                             <span class="badge-gold"><i class="fas fa-award"></i> Featured</span>
-                            <a href="produk_data.php" class="card-link">Adjust →</a>
+                            <a href="produk_data.php" class="card-link">Adjust</a>
                         </div>
                     </div>
                 </div>
@@ -132,7 +132,7 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
                         <h3><?php echo $total_messages; ?></h3>
                         <div class="card-footer-info">
                             <span class="badge-info">Inquiries</span>
-                            <a href="message.php" class="card-link">Read →</a>
+                            <a href="message.php" class="card-link">Read</a>
                         </div>
                     </div>
                 </div>
@@ -308,7 +308,7 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
                     <div class="admin-card" style="margin-top: 25px;">
                         <div class="card-header-flex">
                             <h3 class="dash-box-title" style="font-size:17px;"><i class="fas fa-inbox" style="color:#8e6c4e;"></i> Recent Feedback</h3>
-                            <a href="message.php" class="card-link" style="font-size:12px;">See all →</a>
+                            <a href="message.php" class="card-link" style="font-size:12px;">See all</a>
                         </div>
                         <div class="mini-message-list">
                             <?php 

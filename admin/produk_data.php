@@ -73,7 +73,7 @@ $produk = get_admin_products($conn);
 
             <div class="info-bs">
                 <i class="fas fa-star" style="color:#d97706; margin-right:6px;"></i>
-                Active Best Sellers: <strong><?php echo $jumlah_bs; ?>/4</strong> slots filled &nbsp;|&nbsp; Click the <strong>"⭐ Best Seller"</strong> button to toggle spotlight on the homepage.
+                Active Best Sellers: <strong><?php echo $jumlah_bs; ?>/4</strong> slots filled &nbsp;|&nbsp; Click the <strong>"Set BS"</strong> button to toggle spotlight on the homepage.
             </div>
 
             <div class="admin-card">
@@ -143,7 +143,7 @@ $produk = get_admin_products($conn);
                                 <?php if (!empty($row['is_bestseller'])): ?>
                                     <span class="badge-bs"><i class="fas fa-star"></i> Best Seller</span>
                                 <?php else: ?>
-                                    <span class="badge-normal">—</span>
+                                    <span class="badge-normal">-</span>
                                 <?php endif; ?>
                             </td>
                             <td style="text-align: right;">

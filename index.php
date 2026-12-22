@@ -10,7 +10,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home - Lumoo Coffee</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>" />
+  <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>" />
 </head>
 <body>
 
@@ -33,22 +33,23 @@
       <li><a href="contact.php"  class="<?= $current=='contact.php'  ? 'active' : '' ?>">Contact</a></li>
     </ul>
 
-    <a href="login.php" class="nav-user">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2">
+    <a href="login.php" class="nav-user" aria-label="Login">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
         <circle cx="12" cy="7" r="4"/>
       </svg>
     </a>
   </nav>
 
+  <main>
   <!-- hero slider -->
   <section class="hero">
     <div class="hero-slider">
       <div class="slide active">
-        <img src="img/Banner1.jpeg" alt="Lumoo Coffee Cup Banner">
+        <img src="img/Banner1.jpeg" alt="Lumoo Coffee Cup Banner" fetchpriority="high" decoding="async">
       </div>
       <div class="slide">
-        <img src="img/Banner2.png" alt="Lumoo Coffee Menu Banner">
+        <img src="img/Banner2.png" alt="Lumoo Coffee Menu Banner" loading="lazy" decoding="async">
       </div>
     </div>
 
@@ -65,7 +66,7 @@
   <section class="about" id="about">
     <div class="about-left">
       <div class="about-illus">
-        <img src="img/about2.png" alt="Lumoo Coffee Photo">
+        <img src="img/about2.png" alt="Lumoo Coffee Photo" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="about-right">
@@ -86,7 +87,7 @@
           ?>
           <div class="product-card">
             <div class="p-img">
-              <img src="produk/<?php echo htmlspecialchars($p['product_image']); ?>" alt="<?php echo htmlspecialchars($p['product_name']); ?>" style="width:100%;height:100%;object-fit:cover;">
+              <img src="produk/<?php echo htmlspecialchars($p['product_image']); ?>" alt="<?php echo htmlspecialchars($p['product_name']); ?>" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
             </div>
             <div class="p-info">
               <h3 class="p-name"><?php echo htmlspecialchars($p['product_name']); ?></h3>
@@ -107,9 +108,10 @@
   <!-- mading / promo -->
   <section class="mading" id="location">
     <div class="mading-inner">
-      <img src="img/mading.jpg" alt="mading">
+      <img src="img/mading.jpg" alt="Lumoo Coffee Promo Board" loading="lazy" decoding="async">
     </div>
   </section>
+  </main>
 
   <!-- footer -->
   <footer class="footer">
@@ -196,7 +198,7 @@
     // auto-play setiap 7 detik
     setInterval(nextSlide, 7000);
   </script>
-  <script src="app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="app.js?v=<?php echo filemtime('app.js'); ?>" defer></script>
 
 </body>
 </html>

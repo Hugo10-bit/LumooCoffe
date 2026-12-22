@@ -59,7 +59,7 @@ function old($key) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Lumoo Coffee</title>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>" />
 </head>
 <body class="auth-page">
 
@@ -78,21 +78,27 @@ function old($key) {
 
         <form action="register.php" method="POST">
           <div class="auth-form-group">
+            <label for="nama" class="sr-only">Full Name</label>
             <input type="text" id="nama" name="nama" placeholder="Full Name" autocomplete="name" value="<?php echo old('nama'); ?>" required>
           </div>
           <div class="auth-form-group">
+            <label for="email" class="sr-only">Email</label>
             <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" value="<?php echo old('email'); ?>" required>
           </div>
           <div class="auth-form-group">
+            <label for="telpon" class="sr-only">Phone Number</label>
             <input type="tel" id="telpon" name="telpon" placeholder="Phone Number" autocomplete="tel" value="<?php echo old('telpon'); ?>" required>
           </div>
           <div class="auth-form-group">
+            <label for="alamat" class="sr-only">Address</label>
             <input type="text" id="alamat" name="alamat" placeholder="Address" autocomplete="street-address" value="<?php echo old('alamat'); ?>" required>
           </div>
           <div class="auth-form-group">
+            <label for="user" class="sr-only">Username</label>
             <input type="text" id="user" name="user" placeholder="Username" autocomplete="username" value="<?php echo old('user'); ?>" required>
           </div>
           <div class="auth-form-group">
+            <label for="pass" class="sr-only">Password</label>
             <input type="password" id="pass" name="pass" placeholder="Password" autocomplete="new-password" required>
           </div>
 
@@ -106,6 +112,6 @@ function old($key) {
     </div>
   </div>
 
-  <script src="app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="app.js?v=<?php echo filemtime('app.js'); ?>" defer></script>
 </body>
 </html>

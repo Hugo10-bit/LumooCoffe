@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About Us - Lumoo Coffee</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=<?php echo time(); ?>" />
+  <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>" />
   <style>
     /* ============================
        ABOUT PAGE — SPECIFIC STYLES
@@ -115,11 +115,11 @@
     .stat {
       background: #fff;
       padding: 25px;
-      border-radius: 20px;
+      border-radius: 16px;
       text-align: center;
       flex: 1;
       max-width: 200px;
-      box-shadow: 0 10px 0 #321d13;
+      box-shadow: 0 12px 28px rgba(32, 18, 10, 0.24);
     }
 
     .stat h3 {
@@ -131,7 +131,7 @@
 
     .stat p {
       margin: 10px 0 0;
-      color: #666;
+      color: #5c4a3e;
       font-size: 14px;
       font-weight: 800;
     }
@@ -213,17 +213,18 @@
       <li><a href="contact.php"  class="<?= $current=='contact.php'  ? 'active' : '' ?>">Contact</a></li>
     </ul>
 
-    <a href="login.php" class="nav-user">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2">
+    <a href="login.php" class="nav-user" aria-label="Login">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
         <circle cx="12" cy="7" r="4"/>
       </svg>
     </a>
   </nav>
 
+  <main>
   <!-- hero -->
   <section class="about-hero">
-    <img src="img/Banneraboutus.jpg" alt="Hero Illustration">
+    <img src="img/Banneraboutus.jpg" alt="Lumoo Coffee Story" fetchpriority="high" decoding="async">
   </section>
 
   <!-- mission -->
@@ -232,14 +233,14 @@
       <p>To become a modern coffee brand that brings warmth, comfort, and meaningful connections through every experience.</p>
     </div>
     <div class="col-right">
-      <img src="img/Aboutusmisi.jpg" alt="Misi Lumoo">
+      <img src="img/Aboutusmisi.jpg" alt="Misi Lumoo" loading="lazy" decoding="async">
     </div>
   </section>
 
   <!-- values -->
   <section class="values">
     <div class="col-left">
-      <img src="img/Aboutusvisi.png" alt="Visi Lumoo">
+      <img src="img/Aboutusvisi.png" alt="Visi Lumoo" loading="lazy" decoding="async">
     </div>
     <div class="col-right">
       <p>Serving quality coffee with passion and consistency.</p>
@@ -256,6 +257,7 @@
     <div class="stat"><h3>300+</h3><p>Happy Customers</p></div>
     <div class="stat"><h3>6</h3><p>Sales Locations</p></div>
   </section>
+  </main>
 
   <!-- footer -->
   <footer class="footer">
@@ -295,6 +297,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="app.js?v=<?php echo filemtime('app.js'); ?>" defer></script>
 </body>
 </html>

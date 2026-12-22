@@ -9,7 +9,7 @@ include 'session.php';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About Us - Lumoo Coffee</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=<?php echo time(); ?>" />
+  <link rel="stylesheet" href="../style.css?v=<?php echo filemtime(__DIR__ . '/../style.css'); ?>" />
   <style>
     /* about page styles */
     .about-hero {
@@ -64,14 +64,14 @@ include 'session.php';
     .stat {
       background: #fff;
       padding: 25px;
-      border-radius: 20px;
+      border-radius: 16px;
       text-align: center;
       flex: 1;
       max-width: 200px;
-      box-shadow: 0 10px 0 #321d13;
+      box-shadow: 0 12px 28px rgba(32, 18, 10, 0.24);
     }
     .stat h3 { margin: 0; font-size: 42px; color: #3d2b1f; font-family: 'Anton', sans-serif; }
-    .stat p { margin: 10px 0 0; color: #666; font-size: 14px; font-weight: 800; }
+    .stat p { margin: 10px 0 0; color: #5c4a3e; font-size: 14px; font-weight: 800; }
 
     @media (max-width: 900px) {
       .about-hero { aspect-ratio: 16 / 10; }
@@ -212,6 +212,6 @@ include 'session.php';
     <div class="ft-copy"><p>&copy; 2026 Lumoo Coffee &nbsp; All Rights Reserved.</p></div>
   </footer>
 
-  <script src="../app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="../app.js?v=<?php echo filemtime(__DIR__ . '/../app.js'); ?>" defer></script>
 </body>
 </html>
