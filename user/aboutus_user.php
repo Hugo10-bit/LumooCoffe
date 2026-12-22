@@ -10,6 +10,7 @@ include 'session.php';
   <title>About Us - Lumoo Coffee</title>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css?v=<?php echo filemtime(__DIR__ . '/../style.css'); ?>" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
   <style>
     /* about page styles */
     .about-hero {
@@ -131,7 +132,7 @@ include 'session.php';
         </svg>
       </button>
       <div class="nav-user-menu">
-        <a href="logout_user.php" onclick="return confirm('Are you sure you want to logout?')" class="nav-user-menu-item">
+        <a href="logout_user.php" class="nav-user-menu-item">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
             <polyline points="16 17 21 12 16 7"/>

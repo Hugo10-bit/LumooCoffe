@@ -8,11 +8,12 @@ lumoo_restore_auth_session();
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 
-function redirect_by_level($level) {
+function redirect_by_level($level, $justLoggedIn = false) {
+    $suffix = $justLoggedIn ? '?notif=login_sukses' : '';
     if ($level === 'admin') {
-        header('Location: admin/dashboard.php');
+        header('Location: admin/dashboard.php' . $suffix);
     } elseif ($level === 'pelanggan') {
-        header('Location: user/dashboard_user.php');
+        header('Location: user/dashboard_user.php' . $suffix);
     } else {
         header('Location: index.php');
     }
@@ -44,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['status_login'] = true;
             $_SESSION['nama']         = 'LumooCoffe';
             lumoo_save_auth_cookie(3, 'admin', 'LumooCoffe');
-            redirect_by_level('admin');
+            redirect_by_level('admin', true);
         } elseif ($username === 'user' && $password === '123') {
             session_regenerate_id(true);
             $_SESSION['id_login']     = 5;
@@ -52,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['status_login'] = true;
             $_SESSION['nama']         = 'User';
             lumoo_save_auth_cookie(5, 'pelanggan', 'User');
-            redirect_by_level('pelanggan');
+            redirect_by_level('pelanggan', true);
         } else {
             $error = 'Incorrect username or password.';
         }
@@ -86,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['status_login'] = true;
             $_SESSION['nama']         = $row['nama'];
             lumoo_save_auth_cookie($row['admin_id'], $row['level'], $row['nama']);
-            redirect_by_level($row['level']);
+            redirect_by_level($row['level'], true);
         }
 
         $error = 'Incorrect username or password.';

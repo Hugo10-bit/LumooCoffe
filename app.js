@@ -237,7 +237,12 @@
     const notif = params.get('notif');
     const pesan = params.get('pesan');
 
-    if (notif === 'edit_sukses') {
+    if (notif === 'login_sukses') {
+      Toast.fire({
+        icon: 'success',
+        title: 'Berhasil login! Selamat datang kembali.'
+      });
+    } else if (notif === 'edit_sukses') {
       Toast.fire({
         icon: 'success',
         title: 'Perubahan data berhasil disimpan.'
@@ -252,10 +257,28 @@
         icon: 'success',
         title: 'Data berhasil dihapus.'
       });
+    } else if (notif === 'profile_sukses') {
+      Toast.fire({
+        icon: 'success',
+        title: 'Profil akun berhasil diperbarui.'
+      });
     } else if (notif === 'password_sukses') {
       Toast.fire({
         icon: 'success',
         title: 'Password akun berhasil diperbarui.'
+      });
+    } else if (notif === 'bs_sukses') {
+      Toast.fire({
+        icon: 'success',
+        title: 'Status Best Seller berhasil diperbarui.'
+      });
+    } else if (notif === 'bs_max') {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Slot Best Seller Penuh',
+        text: 'Maksimal 4 produk Best Seller! Lepas salah satu produk terlebih dahulu.',
+        confirmButtonColor: '#382814',
+        confirmButtonText: 'Mengerti'
       });
     } else if (notif === 'demo_mode') {
       Swal.fire({
@@ -269,9 +292,9 @@
 
     if (pesan === 'logout') {
       Swal.fire({
-        icon: 'info',
+        icon: 'success',
         title: 'Berhasil Logout',
-        text: 'Anda telah berhasil keluar dari akun. Silakan login kembali.',
+        text: 'Anda telah keluar dari akun. Silakan login kembali jika ingin masuk.',
         confirmButtonColor: '#382814',
         confirmButtonText: 'OK'
       });
@@ -387,38 +410,50 @@
       }
     });
 
-    // 5. Intercept Form Submit on Edit / Profile forms
+    // 5. Intercept Form Submit on Admin CRUD forms (Add / Edit / Profile / Password)
     document.querySelectorAll('form').forEach((form) => {
       const h3 = form.querySelector('h3');
       if (!h3) return;
       const title = h3.innerText.toLowerCase();
-      const isEdit = title.includes('edit') || title.includes('profile') || title.includes('password');
-      if (!isEdit) return;
+      const isCrud =
+        title.includes('add') ||
+        title.includes('tambah') ||
+        title.includes('edit') ||
+        title.includes('profile') ||
+        title.includes('account') ||
+        title.includes('password');
+      if (!isCrud) return;
 
       form.addEventListener('submit', function (e) {
         if (form.dataset.confirmed === 'true') return;
 
         e.preventDefault();
         const isPw = title.includes('password');
-        const confirmTitle = isPw ? 'Ubah Password Akun?' : 'Simpan Perubahan Data?';
-        const confirmText = isPw 
-          ? 'Pastikan Anda mengingat password baru yang dimasukkan.' 
-          : 'Apakah data perubahan yang Anda masukkan sudah benar?';
+        const isAdd = title.includes('add') || title.includes('tambah');
+        const confirmTitle = isPw
+          ? 'Ubah Password Akun?'
+          : isAdd
+            ? 'Tambah Data Baru?'
+            : 'Simpan Perubahan Data?';
+        const confirmText = isPw
+          ? 'Pastikan Anda mengingat password baru yang dimasukkan.'
+          : isAdd
+            ? 'Pastikan data baru yang dimasukkan sudah benar sebelum disimpan.'
+            : 'Apakah data perubahan yang Anda masukkan sudah benar?';
 
         Swal.fire({
           title: confirmTitle,
           text: confirmText,
-          icon: 'question',
+          icon: 'warning',
           showCancelButton: true,
           confirmButtonColor: '#382814',
           cancelButtonColor: '#9ca3af',
-          confirmButtonText: '<i class="fas fa-check"></i> Ya, Simpan',
-          cancelButtonText: 'Periksa Lagi',
+          confirmButtonText: isAdd ? '<i class="fas fa-plus"></i> Ya, Tambahkan' : '<i class="fas fa-check"></i> Ya, Simpan',
+          cancelButtonText: 'Batal',
           reverseButtons: true
         }).then((result) => {
           if (result.isConfirmed) {
             form.dataset.confirmed = 'true';
-            // Find submit button to preserve its name in POST
             const submitBtn = form.querySelector('button[type="submit"]');
             if (submitBtn && submitBtn.name) {
               const hidden = document.createElement('input');

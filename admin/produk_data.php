@@ -4,28 +4,27 @@ include 'session.php';
 // Handle toggle best seller
 if (isset($_GET['toggle_bs'])) {
     if (!$conn) {
-        echo '<script>alert("Notice: Database belum terhubung ke cloud. Status Best Seller tidak dapat diubah di serverless demo mode."); window.location="produk_data.php";</script>';
+        header('Location: produk_data.php?notif=demo_mode');
         exit;
     }
 
     $id = (int)$_GET['toggle_bs'];
     $cek = mysqli_query($conn, "SELECT is_bestseller FROM tb_product WHERE product_id = '$id'");
     $row_bs = mysqli_fetch_assoc($cek);
-    $new_val = ($row_bs['is_bestseller'] == 1) ? 0 : 1;
+    $new_val = (($row_bs['is_bestseller'] ?? 0) == 1) ? 0 : 1;
 
     // Jika mau set jadi bestseller, cek dulu sudah ada berapa
     if ($new_val == 1) {
         $count_bs = mysqli_query($conn, "SELECT COUNT(*) as total FROM tb_product WHERE is_bestseller = 1");
         $count_row = mysqli_fetch_assoc($count_bs);
-        if ($count_row['total'] >= 4) {
-            echo '<script>alert("Maximum of 4 Best Seller products! Uncheck other products first.")</script>';
-            echo '<script>window.location="produk_data.php"</script>';
+        if (($count_row['total'] ?? 0) >= 4) {
+            header('Location: produk_data.php?notif=bs_max');
             exit;
         }
     }
 
     mysqli_query($conn, "UPDATE tb_product SET is_bestseller = '$new_val' WHERE product_id = '$id'");
-    echo '<script>window.location="produk_data.php"</script>';
+    header('Location: produk_data.php?notif=bs_sukses');
     exit;
 }
 
@@ -38,9 +37,10 @@ $produk = get_admin_products($conn);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styleadmin.css">
+    <link rel="stylesheet" href="styleadmin.css?v=<?php echo filemtime('styleadmin.css'); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Products | Lumoo Admin</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 </head>
 <body>
     <div class="wrapper">
@@ -77,6 +77,7 @@ $produk = get_admin_products($conn);
             </div>
 
             <div class="admin-card">
+                <div class="table-responsive">
                 <table class="table1" width="100%">
                     <thead>
                         <tr>
@@ -149,14 +150,12 @@ $produk = get_admin_products($conn);
                             <td style="text-align: right;">
                                 <div class="action-links" style="justify-content: flex-end;">
                                     <?php if (!empty($row['is_bestseller'])): ?>
-                                        <a class="bs-on" href="produk_data.php?toggle_bs=<?php echo $row['product_id']; ?>" 
-                                           onclick="return confirm('Remove <?php echo addslashes($row['product_name']); ?> from Best Seller spotlight?')"><i class="fas fa-star"></i> Active</a>
+                                        <a class="bs-on" href="produk_data.php?toggle_bs=<?php echo $row['product_id']; ?>"><i class="fas fa-star"></i> Active</a>
                                     <?php else: ?>
-                                        <a class="bs-off" href="produk_data.php?toggle_bs=<?php echo $row['product_id']; ?>"
-                                           onclick="return confirm('Highlight <?php echo addslashes($row['product_name']); ?> as Best Seller?')"><i class="far fa-star"></i> Set BS</a>
+                                        <a class="bs-off" href="produk_data.php?toggle_bs=<?php echo $row['product_id']; ?>"><i class="far fa-star"></i> Set BS</a>
                                     <?php endif; ?>
                                     <a class="edit" href="produk_edit.php?id=<?php echo $row['product_id']; ?>"><i class="fas fa-edit"></i> Edit</a>
-                                    <a class="delete" href="hapus_proses.php?idp=<?php echo $row['product_id']; ?>" onclick="return confirm('Are you sure you want to delete <?php echo addslashes($row['product_name']); ?>?')"><i class="fas fa-trash-alt"></i></a>
+                                    <a class="delete" href="hapus_proses.php?idp=<?php echo $row['product_id']; ?>" aria-label="Delete <?php echo htmlspecialchars($row['product_name']); ?>"><i class="fas fa-trash-alt"></i></a>
                                 </div>
                             </td>
                         </tr>
@@ -173,9 +172,10 @@ $produk = get_admin_products($conn);
                         <?php } ?>
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     </div>
-  <script src="../app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="../app.js?v=<?php echo filemtime(__DIR__ . '/../app.js'); ?>" defer></script>
 </body>
 </html>

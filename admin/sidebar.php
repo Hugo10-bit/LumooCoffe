@@ -38,7 +38,7 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
     </a>
 </li>
 <li>
-    <a href="../logout.php" onclick="return confirm('Are you sure you want to logout?')" style="color: #ff9b9b;">
+    <a href="../logout.php" style="color: #ff9b9b;">
         <i class="fas fa-sign-out-alt sidebar-fa-icon"></i>
         <span>Logout</span>
     </a>

@@ -26,8 +26,9 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styleadmin.css">
+    <link rel="stylesheet" href="styleadmin.css?v=<?php echo filemtime('styleadmin.css'); ?>">
     <title>Admin Dashboard | Lumoo Coffee</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 </head>
 <body>
     <div class="wrapper">
@@ -57,10 +58,9 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
         </div>
 
         <div class="section">
-            <!-- Modern Hero Banner -->
+            <!-- Hero Banner -->
             <div class="dashboard-hero">
                 <div class="hero-content">
-                    <div class="hero-badge"><i class="fas fa-mug-hot"></i> Coffee Shop Control Center</div>
                     <h2>Welcome back, <?php echo $admin_display_name; ?></h2>
                     <p>Manage your artisan coffee menus, update pricing, track customer messages, and curate homepage bestsellers from one place.</p>
                     <div class="hero-actions">
@@ -360,6 +360,6 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
         </div>
     </div>
 
-  <script src="../app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="../app.js?v=<?php echo filemtime(__DIR__ . '/../app.js'); ?>" defer></script>
 </body>
 </html>

@@ -50,9 +50,9 @@ if (isset($_POST['submit'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Edit Category | Lumoo Admin</title>
-    <link rel="stylesheet" type="text/css" href="styleadmin.css">
+    <link rel="stylesheet" type="text/css" href="styleadmin.css?v=<?php echo filemtime('styleadmin.css'); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 </head>
 <body>
     <div class="wrapper">
@@ -88,6 +88,6 @@ if (isset($_POST['submit'])) {
             </div>
         </div>
     </div>
-  <script src="../app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="../app.js?v=<?php echo filemtime(__DIR__ . '/../app.js'); ?>" defer></script>
 </body>
 </html>

@@ -8,9 +8,10 @@ $kategori = get_admin_categories($conn);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styleadmin.css">
+    <link rel="stylesheet" href="styleadmin.css?v=<?php echo filemtime('styleadmin.css'); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Categories | Lumoo Admin</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 </head>
 <body>
     <div class="wrapper">
@@ -43,6 +44,7 @@ $kategori = get_admin_categories($conn);
             </div>
 
             <div class="admin-card">
+              <div class="table-responsive">
               <table class="table1" width="100%">
                 <thead>
                   <tr>
@@ -91,7 +93,7 @@ $kategori = get_admin_categories($conn);
                     <td style="text-align: right;">
                       <div class="action-links" style="justify-content: flex-end;">
                         <a class="edit" href="kategori_edit.php?id=<?php echo $row['category_id']; ?>"><i class="fas fa-edit"></i> Edit</a>
-                        <a class="delete" href="hapus_proses.php?idk=<?php echo $row['category_id']; ?>" onclick="return confirm('Are you sure you want to delete category <?php echo addslashes($catName); ?>?')"><i class="fas fa-trash-alt"></i> Delete</a>
+                        <a class="delete" href="hapus_proses.php?idk=<?php echo $row['category_id']; ?>"><i class="fas fa-trash-alt"></i> Delete</a>
                       </div>
                     </td>
                   </tr>
@@ -108,9 +110,10 @@ $kategori = get_admin_categories($conn);
                   <?php } ?>
                 </tbody>
               </table>
+              </div>
             </div>
         </div>
     </div>
-  <script src="../app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="../app.js?v=<?php echo filemtime(__DIR__ . '/../app.js'); ?>" defer></script>
 </body>
 </html>

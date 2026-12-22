@@ -8,8 +8,9 @@ $messages = get_admin_messages($conn);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Messages | Lumoo Admin</title>
-    <link rel="stylesheet" href="styleadmin.css">
+    <link rel="stylesheet" href="styleadmin.css?v=<?php echo filemtime('styleadmin.css'); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 </head>
 <body>
     <div class="wrapper">
@@ -65,7 +66,7 @@ $messages = get_admin_messages($conn);
                         <a href="mailto:<?php echo htmlspecialchars($row['email']); ?>" class="reply-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:#f5ede0; color:#382814; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:700;">
                             <i class="fas fa-reply"></i> Reply via Email
                         </a>
-                        <a href="hapus_proses.php?idc=<?php echo $row['id']; ?>" class="delete-btn" onclick="return confirm('Are you sure you want to delete this message?')">
+                        <a href="hapus_proses.php?idc=<?php echo $row['id']; ?>" class="delete-btn">
                             <i class="fas fa-trash-alt"></i> Delete
                         </a>
                     </div>
@@ -83,6 +84,6 @@ $messages = get_admin_messages($conn);
             </div>
         </div>
     </div>
-  <script src="../app.js?v=<?php echo time(); ?>" defer></script>
+  <script src="../app.js?v=<?php echo filemtime(__DIR__ . '/../app.js'); ?>" defer></script>
 </body>
 </html>
