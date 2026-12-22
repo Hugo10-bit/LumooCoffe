@@ -25,6 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Cloud database is not connected yet (demo mode). Please use the demo login credentials.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Please enter a valid email address.';
+    } elseif (strlen($password) < 6 || strlen($password) > 32) {
+        $error = 'Password harus antara 6 sampai 32 karakter.';
     } else {
         // Cek apakah username sudah dipakai
         $cek = mysqli_prepare($conn, "SELECT admin_id FROM tb_admin WHERE username = ? LIMIT 1");
@@ -58,6 +60,8 @@ function old($key) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Lumoo Coffee</title>
+    <link rel="icon" type="image/png" href="img/LumooCoffe.png" />
+    <link rel="apple-touch-icon" href="img/LumooCoffe.png" />
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>" />
 </head>
@@ -98,8 +102,8 @@ function old($key) {
             <input type="text" id="user" name="user" placeholder="Username" autocomplete="username" value="<?php echo old('user'); ?>" required>
           </div>
           <div class="auth-form-group">
-            <label for="pass" class="sr-only">Password</label>
-            <input type="password" id="pass" name="pass" placeholder="Password" autocomplete="new-password" required>
+            <label for="pass" class="sr-only">Password (6-32 characters)</label>
+            <input type="password" id="pass" name="pass" placeholder="Password (6-32 karakter)" autocomplete="new-password" minlength="6" maxlength="32" required>
           </div>
 
           <button type="submit" name="submit" class="auth-btn">Register</button>

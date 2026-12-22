@@ -40,6 +40,8 @@ $produk = get_admin_products($conn);
     <link rel="stylesheet" href="styleadmin.css?v=<?php echo filemtime('styleadmin.css'); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>Products | Lumoo Admin</title>
+    <link rel="icon" type="image/png" href="../img/LumooCoffe.png" />
+    <link rel="apple-touch-icon" href="../img/LumooCoffe.png" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 </head>
 <body>

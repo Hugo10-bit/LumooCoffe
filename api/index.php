@@ -21,6 +21,16 @@ if ($uri !== '' && preg_match('#(^|/)\.#', $uri)) {
     exit;
 }
 
+if ($uri === 'favicon.ico') {
+    $icon = $rootDir . '/img/LumooCoffe.png';
+    if (is_file($icon)) {
+        header('Content-Type: image/png');
+        header('Cache-Control: public, max-age=604800');
+        readfile($icon);
+        exit;
+    }
+}
+
 if ($uri === '' || $uri === 'index.php') {
     $_SERVER['PHP_SELF'] = '/index.php';
     $_SERVER['SCRIPT_NAME'] = '/index.php';

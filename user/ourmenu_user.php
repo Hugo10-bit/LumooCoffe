@@ -9,6 +9,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Our Menus - Lumoo Coffee</title>
+  <link rel="icon" type="image/png" href="../img/LumooCoffe.png" />
+  <link rel="apple-touch-icon" href="../img/LumooCoffe.png" />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css?v=<?php echo filemtime(__DIR__ . '/../style.css'); ?>" />
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
@@ -181,7 +183,7 @@
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
           <circle cx="12" cy="7" r="4"/>
         </svg>
-        <span class="nav-username">Hi, <?php echo $user_row['nama']; ?></span>
+        <span class="nav-username">Hi, <?php echo htmlspecialchars($user_row['username'] ?? $user_row['nama'] ?? 'User'); ?></span>
         <svg class="nav-user-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round">
           <path d="M6 9l6 6 6-6"/>
         </svg>

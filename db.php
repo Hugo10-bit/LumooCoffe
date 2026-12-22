@@ -78,6 +78,16 @@
     require_once __DIR__ . '/data.php';
     require_once __DIR__ . '/session_helper.php';
 
+    if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
+        @session_start();
+    }
+
     if (session_status() === PHP_SESSION_ACTIVE) {
         lumoo_restore_auth_session();
+        if (!empty($_SESSION['status_login']) && !headers_sent()) {
+            header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, private');
+            header('Pragma: no-cache');
+            header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+            header('Vary: Cookie');
+        }
     }

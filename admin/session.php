@@ -8,9 +8,10 @@ if (session_status() === PHP_SESSION_NONE) {
 lumoo_restore_auth_session();
 
 // Jangan simpan halaman admin di cache browser, supaya tombol Back setelah logout tidak menampilkan halaman lama
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, private');
 header('Pragma: no-cache');
-header('Expires: 0');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+header('Vary: Cookie');
 
 // Hanya user yang sudah login DAN ber-level admin yang boleh masuk
 if (empty($_SESSION['status_login']) || empty($_SESSION['id_login']) || ($_SESSION['level'] ?? '') !== 'admin') {

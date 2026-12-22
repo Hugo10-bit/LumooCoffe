@@ -85,6 +85,8 @@ if (isset($_POST['submit'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Edit Product | Lumoo Admin</title>
+    <link rel="icon" type="image/png" href="../img/LumooCoffe.png" />
+    <link rel="apple-touch-icon" href="../img/LumooCoffe.png" />
     <link rel="stylesheet" type="text/css" href="styleadmin.css?v=<?php echo filemtime('styleadmin.css'); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>

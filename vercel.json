@@ -8,7 +8,11 @@
   },
   "routes": [
     {
-      "src": "/(style\\.css|app\\.js|favicon\\.ico)",
+      "src": "/favicon\\.ico",
+      "dest": "/img/LumooCoffe.png"
+    },
+    {
+      "src": "/(style\\.css|app\\.js)",
       "dest": "/$1"
     },
     {

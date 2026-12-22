@@ -1358,7 +1358,11 @@ body.auth-page {
     font-size: 18px;
   }
   .nav-username {
-    display: none;
+    max-width: 105px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
   }
 }
 

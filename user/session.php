@@ -9,9 +9,10 @@ if (session_status() === PHP_SESSION_NONE) {
 lumoo_restore_auth_session();
 
 // 3. Jangan simpan halaman di cache browser, supaya setelah logout tombol Back tidak menampilkan halaman lama
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, private');
 header('Pragma: no-cache');
-header('Expires: 0');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+header('Vary: Cookie');
 
 // 4. Belum login? Arahkan ke halaman login
 if (empty($_SESSION['status_login']) || empty($_SESSION['id_login'])) {
@@ -42,11 +43,12 @@ if ($conn) {
     }
 
     $_SESSION['nama'] = $user_row['nama'];
+    $_SESSION['username'] = $user_row['username'] ?? $user_row['nama'];
 } else {
     $user_row = [
         'admin_id' => $session_id,
         'nama' => $_SESSION['nama'] ?? 'User',
-        'username' => 'user',
+        'username' => $_SESSION['username'] ?? 'user',
         'level' => 'pelanggan',
         'email' => 'user@gmail.com',
         'telpon' => '12345678',

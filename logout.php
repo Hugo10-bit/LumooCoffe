@@ -11,7 +11,8 @@ if (ini_get('session.use_cookies')) {
 }
 session_destroy();
 
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, private');
 header('Pragma: no-cache');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
 header('Location: login.php?pesan=logout');
 exit;

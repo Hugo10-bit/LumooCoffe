@@ -14,10 +14,14 @@ if (isset($_POST['submit'])) {
 
     $wantsPasswordChange = ($pass1 !== '' || $pass2 !== '');
 
-    if ($wantsPasswordChange && $pass2 !== $pass1) {
+    if ($wantsPasswordChange && (strlen($pass1) < 6 || strlen($pass1) > 32)) {
+        $profile_error = 'Password harus antara 6 sampai 32 karakter.';
+    } elseif ($wantsPasswordChange && $pass2 !== $pass1) {
         $profile_error = 'Confirm New Password does not match.';
     } elseif (!$conn) {
         $_SESSION['nama'] = $nama;
+        $_SESSION['username'] = $user;
+        lumoo_save_auth_cookie($d->admin_id, 'admin', $nama, $user);
         header('Location: profile.php?notif=demo_mode');
         exit;
     } else {
@@ -40,6 +44,8 @@ if (isset($_POST['submit'])) {
 
             if (mysqli_stmt_execute($up)) {
                 $_SESSION['nama'] = $nama;
+                $_SESSION['username'] = $user;
+                lumoo_save_auth_cookie($d->admin_id, 'admin', $nama, $user);
                 $notif = $wantsPasswordChange ? 'password_sukses' : 'profile_sukses';
                 header('Location: profile.php?notif=' . $notif);
                 exit;
@@ -56,6 +62,8 @@ if (isset($_POST['submit'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Admin Profile | Lumoo Admin</title>
+    <link rel="icon" type="image/png" href="../img/LumooCoffe.png" />
+    <link rel="apple-touch-icon" href="../img/LumooCoffe.png" />
     <link rel="stylesheet" type="text/css" href="styleadmin.css?v=<?php echo filemtime('styleadmin.css'); ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
@@ -115,15 +123,15 @@ if (isset($_POST['submit'])) {
                     <hr style="border:none; border-top:1px solid #e6dfd7; margin:28px 0 24px;">
 
                     <h4 style="margin:0 0 6px; color:#382814; font-size:18px; font-weight:800;">Change Password</h4>
-                    <p style="margin:0 0 18px; color:#5a5048; font-size:13px;">Leave blank if you do not want to change your password.</p>
+                    <p style="margin:0 0 18px; color:#5a5048; font-size:13px;">Minimal 6 karakter, maksimal 32 karakter. Kosongkan jika tidak ingin mengubah password.</p>
 
                     <fieldset>
                         <label for="profile-pass1" style="font-weight:700; color:#382814; display:block; margin-bottom:8px;">New Password</label>
-                        <input id="profile-pass1" type="password" name="pass1" placeholder="Enter new password" class="form-control" autocomplete="new-password">
+                        <input id="profile-pass1" type="password" name="pass1" placeholder="Enter new password (6-32 karakter)" class="form-control" autocomplete="new-password" minlength="6" maxlength="32">
                     </fieldset>
                     <fieldset>
                         <label for="profile-pass2" style="font-weight:700; color:#382814; display:block; margin-bottom:8px;">Confirm New Password</label>
-                        <input id="profile-pass2" type="password" name="pass2" placeholder="Repeat new password" class="form-control" autocomplete="new-password">
+                        <input id="profile-pass2" type="password" name="pass2" placeholder="Repeat new password (6-32 karakter)" class="form-control" autocomplete="new-password" minlength="6" maxlength="32">
                     </fieldset>
 
                     <fieldset style="margin-top: 24px; margin-bottom: 0;">

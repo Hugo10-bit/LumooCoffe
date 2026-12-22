@@ -5,8 +5,9 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 lumoo_restore_auth_session();
 
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, private');
 header('Pragma: no-cache');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
 
 function redirect_by_level($level, $justLoggedIn = false) {
     $suffix = $justLoggedIn ? '?notif=login_sukses' : '';
@@ -36,7 +37,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['user'] ?? '');
     $password = $_POST['pass'] ?? '';
 
-    if (!$conn) {
+    if (strlen($password) > 32) {
+        $error = 'Password maksimal 32 karakter.';
+    } elseif (!$conn) {
         // Fallback login saat database cloud belum dihubungkan (mode demo/preview)
         if ($username === 'LumooCoffe' && $password === 'lumo10') {
             session_regenerate_id(true);
@@ -44,7 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['level']        = 'admin';
             $_SESSION['status_login'] = true;
             $_SESSION['nama']         = 'LumooCoffe';
-            lumoo_save_auth_cookie(3, 'admin', 'LumooCoffe');
+            $_SESSION['username']     = 'LumooCoffe';
+            lumoo_save_auth_cookie(3, 'admin', 'LumooCoffe', 'LumooCoffe');
             redirect_by_level('admin', true);
         } elseif ($username === 'user' && $password === '123') {
             session_regenerate_id(true);
@@ -52,7 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['level']        = 'pelanggan';
             $_SESSION['status_login'] = true;
             $_SESSION['nama']         = 'User';
-            lumoo_save_auth_cookie(5, 'pelanggan', 'User');
+            $_SESSION['username']     = 'user';
+            lumoo_save_auth_cookie(5, 'pelanggan', 'User', 'user');
             redirect_by_level('pelanggan', true);
         } else {
             $error = 'Incorrect username or password.';
@@ -85,8 +90,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['id_login']     = $row['admin_id'];
             $_SESSION['level']        = $row['level'];
             $_SESSION['status_login'] = true;
-            $_SESSION['nama']         = $row['nama'];
-            lumoo_save_auth_cookie($row['admin_id'], $row['level'], $row['nama']);
+            $_SESSION['nama']         = $row['nama'] ?: $row['username'];
+            $_SESSION['username']     = $row['username'];
+            lumoo_save_auth_cookie($row['admin_id'], $row['level'], $_SESSION['nama'], $row['username']);
             redirect_by_level($row['level'], true);
         }
 
@@ -100,11 +106,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Lumoo Coffee</title>
+    <link rel="icon" type="image/png" href="img/LumooCoffe.png" />
+    <link rel="apple-touch-icon" href="img/LumooCoffe.png" />
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css?v=<?php echo filemtime('style.css'); ?>" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 </head>
-<body class="auth-page">
+<body class="auth-page"<?php echo ($pesan === 'logout') ? ' data-logged-out="1"' : ''; ?>>
 
   <div class="auth-layout">
     <div class="auth-left">
@@ -130,7 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
           <div class="auth-form-group">
             <label for="pass" class="sr-only">Password</label>
-            <input type="password" id="pass" name="pass" placeholder="Password" autocomplete="current-password" required>
+            <input type="password" id="pass" name="pass" placeholder="Password" autocomplete="current-password" maxlength="32" required>
           </div>
 
           <button type="submit" name="submit" class="auth-btn">Login</button>

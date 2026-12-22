@@ -12,12 +12,13 @@ function lumoo_is_https() {
     return false;
 }
 
-function lumoo_save_auth_cookie($id, $level, $nama) {
+function lumoo_save_auth_cookie($id, $level, $nama, $username = '') {
     $payload = json_encode([
-        'id'    => $id,
-        'level' => $level,
-        'nama'  => $nama,
-        'time'  => time()
+        'id'       => $id,
+        'level'    => $level,
+        'nama'     => $nama,
+        'username' => $username !== '' ? $username : $nama,
+        'time'     => time()
     ]);
     $sig = hash_hmac('sha256', $payload, LUMOO_AUTH_SECRET);
     $val = base64_encode($payload . '::' . $sig);
@@ -45,6 +46,7 @@ function lumoo_restore_auth_session() {
                         $_SESSION['level']        = $data['level'];
                         $_SESSION['status_login'] = true;
                         $_SESSION['nama']         = $data['nama'] ?? '';
+                        $_SESSION['username']     = $data['username'] ?? ($data['nama'] ?? '');
                     }
                 }
             }
@@ -53,13 +55,15 @@ function lumoo_restore_auth_session() {
 }
 
 function lumoo_clear_auth_cookie() {
-    setcookie('lumoo_auth', '', [
-        'expires'  => time() - 42000,
-        'path'     => '/',
-        'secure'   => lumoo_is_https(),
-        'httponly' => true,
-        'samesite' => 'Lax'
-    ]);
+    foreach ([true, false] as $isSecure) {
+        setcookie('lumoo_auth', '', [
+            'expires'  => time() - 42000,
+            'path'     => '/',
+            'secure'   => $isSecure,
+            'httponly' => true,
+            'samesite' => 'Lax'
+        ]);
+    }
     if (isset($_COOKIE['lumoo_auth'])) {
         unset($_COOKIE['lumoo_auth']);
     }

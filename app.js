@@ -366,7 +366,7 @@
           focusCancel: true
         }).then((result) => {
           if (result.isConfirmed) {
-            window.location.href = targetUrl;
+            window.location.replace(targetUrl);
           }
         });
         return;
@@ -399,7 +399,7 @@
           focusCancel: true
         }).then((result) => {
           if (result.isConfirmed) {
-            window.location.href = targetUrl;
+            window.location.replace(targetUrl);
           }
         });
         return;
@@ -428,7 +428,7 @@
           reverseButtons: true
         }).then((result) => {
           if (result.isConfirmed) {
-            window.location.href = targetUrl;
+            window.location.replace(targetUrl);
           }
         });
         return;
@@ -605,6 +605,28 @@
     });
   }
 
+  function initLogoutBackGuard() {
+    // 1. Jika baru saja logout di login.php, kunci tombol Back agar tidak kembali ke halaman sebelum logout
+    if (document.body.dataset.loggedOut === '1') {
+      try {
+        window.history.replaceState({ lumooLoggedOut: true }, document.title, window.location.pathname);
+        window.history.pushState({ lumooLoggedOut: true }, document.title, window.location.pathname);
+        window.addEventListener('popstate', () => {
+          window.history.pushState({ lumooLoggedOut: true }, document.title, window.location.pathname);
+          if (typeof Swal !== 'undefined') {
+            Swal.fire({
+              icon: 'warning',
+              title: 'Wajib Login Kembali',
+              text: 'Anda sudah logout. Silakan login kembali untuk mengakses halaman sebelumnya.',
+              confirmButtonColor: '#382814',
+              confirmButtonText: 'OK'
+            });
+          }
+        });
+      } catch (_) {}
+    }
+  }
+
   function init() {
     initScrollReveal();
     initSmoothScroll();
@@ -613,16 +635,24 @@
     initSliderA11y();
     initMenuUrlFilter();
     initAdminSidebar();
+    initLogoutBackGuard();
     initNotifications();
   }
 
-  // Jika halaman dipulihkan dari back-forward cache (mis. tekan Back setelah logout),
-  // muat ulang dari server supaya pengecekan login dijalankan lagi, dan reset state transisi.
+  // Cegah akses halaman lama lewat tombol Back/Forward setelah logout (bfcache & back_forward)
   window.addEventListener('pageshow', (e) => {
     document.body.classList.remove('is-page-leaving');
     const bar = document.querySelector('.page-transition-bar');
     if (bar) bar.classList.remove('is-active');
-    if (e.persisted) {
+
+    const navEntries = performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+    const navType = navEntries.length ? navEntries[0].type : '';
+    const isProtectedPath = /\/(admin|user)\//i.test(window.location.pathname);
+
+    if (e.persisted || (navType === 'back_forward' && (isProtectedPath || document.getElementById('userDropdown')))) {
+      if (isProtectedPath) {
+        document.documentElement.style.visibility = 'hidden';
+      }
       window.location.reload();
     }
   });
