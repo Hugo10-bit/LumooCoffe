@@ -435,7 +435,7 @@
   }
 
   function initSmoothScroll() {
-    // 1. Scroll progress bar & Back-to-Top button
+    // 1. Lightweight GPU-composited scroll progress bar & Back-to-Top button
     const progressBar = document.createElement('div');
     progressBar.className = 'scroll-progress-bar';
     progressBar.setAttribute('aria-hidden', 'true');
@@ -448,23 +448,32 @@
     topBtn.innerHTML = '&#8593;';
     document.body.appendChild(topBtn);
 
+    let ticking = false;
     const updateScrollUI = () => {
+      ticking = false;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
-      progressBar.style.width = pct + '%';
+      const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
       topBtn.classList.toggle('is-visible', scrollTop > 320);
     };
 
-    window.addEventListener('scroll', updateScrollUI, { passive: true });
-    window.addEventListener('resize', updateScrollUI, { passive: true });
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollUI);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     updateScrollUI();
 
     topBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
 
-    // 2. Smooth anchor link scrolling with sticky navbar offset
+    // 2. Smooth anchor link scrolling with sticky navbar offset (native scrolling, zero wheel hijack)
     document.addEventListener('click', (e) => {
       const anchor = e.target.closest('a[href^="#"]');
       if (!anchor) return;
@@ -480,83 +489,12 @@
       window.scrollTo({ top: Math.max(0, targetY), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       history.pushState(null, '', hash);
     });
-
-    // 3. Gentle inertial wheel smoothing on desktop mouse wheels
-    if (prefersReducedMotion || window.matchMedia('(pointer: coarse)').matches) {
-      return;
-    }
-
-    let currentY = window.scrollY;
-    let targetY = window.scrollY;
-    let rafId = null;
-
-    const isInsideScrollable = (el) => {
-      let node = el;
-      while (node && node !== document.body && node !== document.documentElement) {
-        const style = window.getComputedStyle(node);
-        const overflowY = style.overflowY;
-        if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 2) {
-          return true;
-        }
-        node = node.parentElement;
-      }
-      return false;
-    };
-
-    const animateWheel = () => {
-      currentY += (targetY - currentY) * 0.14;
-      if (Math.abs(targetY - currentY) < 0.6) {
-        currentY = targetY;
-        window.scrollTo(0, currentY);
-        rafId = null;
-        return;
-      }
-      window.scrollTo(0, currentY);
-      rafId = requestAnimationFrame(animateWheel);
-    };
-
-    window.addEventListener(
-      'wheel',
-      (e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-        if (isInsideScrollable(e.target)) return;
-
-        // Detect trackpad fine-grained deltas vs mouse wheel steps; only smooth larger wheel ticks or apply gentle easing
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        if (maxScroll <= 0) return;
-
-        e.preventDefault();
-        if (!rafId) {
-          currentY = window.scrollY;
-          targetY = window.scrollY;
-        }
-        const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
-        targetY = Math.max(0, Math.min(maxScroll, targetY + delta));
-
-        if (!rafId) {
-          rafId = requestAnimationFrame(animateWheel);
-        }
-      },
-      { passive: false }
-    );
-
-    // Sync target when user drags scrollbar or uses keyboard
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!rafId) {
-          currentY = window.scrollY;
-          targetY = window.scrollY;
-        }
-      },
-      { passive: true }
-    );
   }
 
   function initPageTransitions() {
     if (prefersReducedMotion) return;
 
+    // Non-blocking top transition indicator; navigation itself uses native zero-delay @view-transition
     const bar = document.createElement('div');
     bar.className = 'page-transition-bar';
     bar.setAttribute('aria-hidden', 'true');
@@ -594,13 +532,7 @@
       if (dest.origin !== window.location.origin) return;
       if (dest.pathname === window.location.pathname && dest.search === window.location.search && dest.hash) return;
 
-      e.preventDefault();
       bar.classList.add('is-active');
-      document.body.classList.add('is-page-leaving');
-
-      setTimeout(() => {
-        window.location.href = dest.href;
-      }, 210);
     });
   }
 
