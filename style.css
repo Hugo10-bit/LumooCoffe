@@ -925,36 +925,68 @@ body {
 
 /* login & register */
 
-.auth-layout { display: flex; min-height: 100vh; }
+body.auth-page {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.auth-layout {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
 
 .auth-left {
   flex: 1;
-  background-color: #FDFaf2;
+  height: 100%;
+  background-color: #FDFBF5;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  padding: 20px;
 }
 
-.auth-poster { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.auth-poster {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
 
 .auth-right {
   flex: 1;
+  height: 100%;
   background-color: #4f3b33;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 32px 40px;
+  overflow: hidden;
 }
 
 .auth-form-box {
   background: #fff;
-  padding: 50px 60px;
+  padding: 44px 52px;
   border-radius: 20px;
   width: 100%;
-  max-width: 480px;
+  max-width: 460px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-  animation: authEnter 0.5s var(--ease-out) both;
+  animation: authEnter 0.45s var(--ease-out) both;
+}
+
+@media (max-height: 760px) {
+  .auth-right { padding: 20px 32px; }
+  .auth-form-box { padding: 28px 40px; }
+  .auth-form-box h2 { margin-bottom: 18px; }
+  .auth-form-group { margin-bottom: 12px; }
+  .auth-form-group input { min-height: 42px; padding: 10px 18px; }
+  .auth-footer-text { margin-top: 16px; }
 }
 
 @keyframes authEnter {
@@ -1178,12 +1210,14 @@ body {
 @media (max-width: 768px) {
   .auth-layout {
     flex-direction: column;
-    min-height: 100dvh;
+    height: 100dvh;
+    overflow: hidden;
   }
   .auth-left { display: none; }
   .auth-right {
     padding: 24px 16px;
-    min-height: 100dvh;
+    height: 100dvh;
+    overflow-y: auto;
   }
   .auth-form-box {
     padding: 32px 24px;

@@ -435,6 +435,10 @@
   }
 
   function initSmoothScroll() {
+    if (document.body.classList.contains('auth-page')) {
+      return;
+    }
+
     // 1. Lightweight Back-to-Top button
     const topBtn = document.createElement('button');
     topBtn.type = 'button';
