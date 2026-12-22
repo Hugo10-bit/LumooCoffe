@@ -435,12 +435,7 @@
   }
 
   function initSmoothScroll() {
-    // 1. Lightweight GPU-composited scroll progress bar & Back-to-Top button
-    const progressBar = document.createElement('div');
-    progressBar.className = 'scroll-progress-bar';
-    progressBar.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(progressBar);
-
+    // 1. Lightweight Back-to-Top button
     const topBtn = document.createElement('button');
     topBtn.type = 'button';
     topBtn.className = 'scroll-top-btn';
@@ -452,9 +447,6 @@
     const updateScrollUI = () => {
       ticking = false;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
-      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
       topBtn.classList.toggle('is-visible', scrollTop > 320);
     };
 
@@ -466,7 +458,6 @@
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
     updateScrollUI();
 
     topBtn.addEventListener('click', () => {
