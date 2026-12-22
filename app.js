@@ -20,6 +20,7 @@
       '.poster',
       '.filters-wrap',
       '.menus-section .section-title',
+      '.menu-card',
       '.location-section-title',
       '.location-card',
       '.location-promo-image',
@@ -27,9 +28,12 @@
       '.contact-card',
       '.contact-form-card',
       '.footer-top',
+      '.dashboard-hero',
       '.dashboard-cards .card',
       '.admin-card',
-      '.message-card'
+      '.cat-dist-card',
+      '.message-card',
+      '.auth-form-box'
     ];
 
     const targets = Array.from(document.querySelectorAll(selectors.join(', ')));
@@ -48,12 +52,12 @@
       if (
         parent &&
         parent.matches(
-          '.product-grid, .location-grid, .stats-row, .poster-row, .contact-left, .dashboard-cards, .message-cards-container'
+          '.product-grid, .menu-grid, .location-grid, .stats-row, .poster-row, .contact-left, .dashboard-cards, .category-grid, .message-cards-container'
         )
       ) {
         const idx = staggerGroups.get(parent) || 0;
         staggerGroups.set(parent, idx + 1);
-        const delayMs = Math.min(idx * 65, 260);
+        const delayMs = Math.min((idx % 6) * 65, 320);
         el.style.transitionDelay = delayMs + 'ms';
       }
     });
@@ -430,8 +434,180 @@
     });
   }
 
+  function initSmoothScroll() {
+    // 1. Scroll progress bar & Back-to-Top button
+    const progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress-bar';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(progressBar);
+
+    const topBtn = document.createElement('button');
+    topBtn.type = 'button';
+    topBtn.className = 'scroll-top-btn';
+    topBtn.setAttribute('aria-label', 'Scroll to top');
+    topBtn.innerHTML = '&#8593;';
+    document.body.appendChild(topBtn);
+
+    const updateScrollUI = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      progressBar.style.width = pct + '%';
+      topBtn.classList.toggle('is-visible', scrollTop > 320);
+    };
+
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    window.addEventListener('resize', updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+
+    // 2. Smooth anchor link scrolling with sticky navbar offset
+    document.addEventListener('click', (e) => {
+      const anchor = e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      const hash = anchor.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+
+      e.preventDefault();
+      const navbar = document.querySelector('.navbar');
+      const offset = navbar ? navbar.offsetHeight + 12 : 12;
+      const targetY = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      history.pushState(null, '', hash);
+    });
+
+    // 3. Gentle inertial wheel smoothing on desktop mouse wheels
+    if (prefersReducedMotion || window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
+
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+    let rafId = null;
+
+    const isInsideScrollable = (el) => {
+      let node = el;
+      while (node && node !== document.body && node !== document.documentElement) {
+        const style = window.getComputedStyle(node);
+        const overflowY = style.overflowY;
+        if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 2) {
+          return true;
+        }
+        node = node.parentElement;
+      }
+      return false;
+    };
+
+    const animateWheel = () => {
+      currentY += (targetY - currentY) * 0.14;
+      if (Math.abs(targetY - currentY) < 0.6) {
+        currentY = targetY;
+        window.scrollTo(0, currentY);
+        rafId = null;
+        return;
+      }
+      window.scrollTo(0, currentY);
+      rafId = requestAnimationFrame(animateWheel);
+    };
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (isInsideScrollable(e.target)) return;
+
+        // Detect trackpad fine-grained deltas vs mouse wheel steps; only smooth larger wheel ticks or apply gentle easing
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (maxScroll <= 0) return;
+
+        e.preventDefault();
+        if (!rafId) {
+          currentY = window.scrollY;
+          targetY = window.scrollY;
+        }
+        const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+        targetY = Math.max(0, Math.min(maxScroll, targetY + delta));
+
+        if (!rafId) {
+          rafId = requestAnimationFrame(animateWheel);
+        }
+      },
+      { passive: false }
+    );
+
+    // Sync target when user drags scrollbar or uses keyboard
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!rafId) {
+          currentY = window.scrollY;
+          targetY = window.scrollY;
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  function initPageTransitions() {
+    if (prefersReducedMotion) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'page-transition-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+
+      const rawHref = link.getAttribute('href');
+      if (
+        !rawHref ||
+        rawHref.startsWith('#') ||
+        rawHref.startsWith('mailto:') ||
+        rawHref.startsWith('tel:') ||
+        rawHref.startsWith('javascript:') ||
+        link.hasAttribute('download') ||
+        (link.target && link.target !== '_self') ||
+        link.matches('a[href*="logout"], a[href*="hapus_proses"], a[href*="toggle_bs"], a.delete, a.delete-btn')
+      ) {
+        return;
+      }
+
+      let dest;
+      try {
+        dest = new URL(link.href, window.location.href);
+      } catch (_) {
+        return;
+      }
+
+      if (dest.origin !== window.location.origin) return;
+      if (dest.pathname === window.location.pathname && dest.search === window.location.search && dest.hash) return;
+
+      e.preventDefault();
+      bar.classList.add('is-active');
+      document.body.classList.add('is-page-leaving');
+
+      setTimeout(() => {
+        window.location.href = dest.href;
+      }, 210);
+    });
+  }
+
   function init() {
     initScrollReveal();
+    initSmoothScroll();
+    initPageTransitions();
     initNavbar();
     initMenuUrlFilter();
     initAdminSidebar();
@@ -439,8 +615,11 @@
   }
 
   // Jika halaman dipulihkan dari back-forward cache (mis. tekan Back setelah logout),
-  // muat ulang dari server supaya pengecekan login dijalankan lagi.
+  // muat ulang dari server supaya pengecekan login dijalankan lagi, dan reset state transisi.
   window.addEventListener('pageshow', (e) => {
+    document.body.classList.remove('is-page-leaving');
+    const bar = document.querySelector('.page-transition-bar');
+    if (bar) bar.classList.remove('is-active');
     if (e.persisted) {
       window.location.reload();
     }
