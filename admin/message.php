@@ -16,8 +16,11 @@ $messages = get_admin_messages($conn);
     <div class="wrapper">
         <div class="header">
             <div><i class="fas fa-bars" style="margin-right: 15px; cursor: pointer; color: #382814;"></i> Customer Messages</div>
-            <div style="font-size: 14px; font-weight: 600; color: #8e6c4e;">
-                <i class="fas fa-inbox"></i> Total: <strong><?php echo count($messages); ?></strong> Messages
+            <div class="header-right">
+                <div style="font-size: 14px; font-weight: 600; color: #8e6c4e;">
+                    <i class="fas fa-inbox"></i> Total: <strong><?php echo count($messages); ?></strong> Messages
+                </div>
+                <?php include 'header_profile.php'; ?>
             </div>
         </div>
         <div class="sidebar">

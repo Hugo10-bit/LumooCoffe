@@ -1278,6 +1278,107 @@ body.sidebar-open .sidebar-backdrop {
   color: #d4a373;
 }
 
+/* Clickable Admin Profile Dropdown */
+.admin-profile-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.admin-profile-trigger {
+  font-family: inherit;
+  border: 1px solid #e6dfd7;
+  background: #faf7f2;
+  color: #20160f;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-profile-trigger:hover {
+  background: #f1ede8;
+  border-color: #d4c4b5;
+  transform: none;
+  box-shadow: 0 4px 12px rgba(42, 31, 24, 0.08);
+}
+
+.admin-chevron {
+  font-size: 11px;
+  color: #5a5048;
+  transition: transform 0.22s ease;
+  margin-left: 2px;
+}
+
+.admin-profile-dropdown.open .admin-chevron {
+  transform: rotate(180deg);
+}
+
+.admin-profile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 190px;
+  background: #ffffff;
+  border: 1px solid #e6dfd7;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 14px 34px rgba(32, 22, 15, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 250;
+}
+
+.admin-profile-dropdown.open .admin-profile-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.admin-profile-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  min-height: 44px;
+  border-radius: 10px;
+  color: #20160f !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.admin-profile-item i {
+  width: 18px;
+  text-align: center;
+  color: #664d36;
+}
+
+.admin-profile-item:hover {
+  background: #f5ede0;
+}
+
+.admin-profile-logout {
+  color: #b91c1c !important;
+  margin-top: 2px;
+}
+
+.admin-profile-logout i {
+  color: #dc2626;
+}
+
+.admin-profile-logout:hover {
+  background: #fef2f2;
+}
+
 body.sidebar-open {
   overflow: hidden;
 }

@@ -42,11 +42,7 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
             </div>
             <div class="header-right">
                 <span class="store-status-pill"><span class="pulse-dot"></span> Cafe Open (08:00 - 23:00)</span>
-                <a href="../index.php" target="_blank" class="view-store-btn"><i class="fas fa-external-link-alt"></i> View Storefront</a>
-                <div class="admin-chip">
-                    <img src="../img/user-icon.png" alt="Admin" class="admin-avatar" onerror="this.src='../img/login.png'">
-                    <span class="admin-name"><?php echo $admin_display_name; ?></span>
-                </div>
+                <?php include 'header_profile.php'; ?>
             </div>
         </div>
         
@@ -287,20 +283,6 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
                                     <span class="si-val">Jl. Lumoo Kopi No. 10</span>
                                 </div>
                             </li>
-                            <li>
-                                <div class="si-icon"><i class="fas fa-shield-alt"></i></div>
-                                <div class="si-details">
-                                    <span class="si-label">Security & Session</span>
-                                    <span class="si-val" style="color: #10b981; font-weight:700;"><i class="fas fa-lock"></i> HMAC-SHA256 Signed</span>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="si-icon"><i class="fas fa-cloud"></i></div>
-                                <div class="si-details">
-                                    <span class="si-label">Hosting Engine</span>
-                                    <span class="si-val">Vercel Serverless (sin1)</span>
-                                </div>
-                            </li>
                         </ul>
                     </div>
 
@@ -334,25 +316,6 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
                             ?>
                             <p style="text-align:center; color:#95a5a6; padding:15px; font-size:13px;">No new messages.</p>
                             <?php endif; ?>
-                        </div>
-                    </div>
-
-                    <!-- Quick Shortcuts -->
-                    <div class="admin-card" style="margin-top: 25px;">
-                        <h3 class="dash-box-title" style="font-size:17px;"><i class="fas fa-bolt" style="color:#d97706;"></i> Quick Shortcuts</h3>
-                        <div class="quick-shortcuts-grid">
-                            <a href="profile.php" class="shortcut-btn">
-                                <i class="fas fa-user-cog"></i> Profile
-                            </a>
-                            <a href="kategori_data.php" class="shortcut-btn">
-                                <i class="fas fa-tags"></i> Categories
-                            </a>
-                            <a href="produk_data.php" class="shortcut-btn">
-                                <i class="fas fa-coffee"></i> Products
-                            </a>
-                            <a href="../contact.php" target="_blank" class="shortcut-btn">
-                                <i class="fas fa-envelope"></i> Contact Us
-                            </a>
                         </div>
                     </div>
                 </div>

@@ -147,6 +147,12 @@
         if (userDropdown) {
           userDropdown.classList.remove('open');
         }
+        const adminDropdown = document.getElementById('adminProfileDropdown');
+        if (adminDropdown) {
+          adminDropdown.classList.remove('open');
+          const trig = adminDropdown.querySelector('.admin-profile-trigger');
+          if (trig) trig.setAttribute('aria-expanded', 'false');
+        }
         document.body.classList.remove('sidebar-open');
       }
     });
@@ -215,6 +221,25 @@
         if (window.innerWidth <= 900) closeSidebar();
       });
     });
+
+    // Clickable Admin Profile Dropdown (Ke Beranda & Logout)
+    const adminDropdown = document.getElementById('adminProfileDropdown');
+    if (adminDropdown) {
+      const trigger = adminDropdown.querySelector('.admin-profile-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = adminDropdown.classList.toggle('open');
+          trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+      document.addEventListener('click', (e) => {
+        if (!adminDropdown.contains(e.target)) {
+          adminDropdown.classList.remove('open');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
   }
 
   function initNotifications() {

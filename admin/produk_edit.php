@@ -93,6 +93,9 @@ if (isset($_POST['submit'])) {
     <div class="wrapper">
         <div class="header">
             <div><i class="fas fa-bars" style="margin-right: 15px; cursor: pointer; color: #382814;"></i> Edit Product</div>
+            <div class="header-right">
+                <?php include 'header_profile.php'; ?>
+            </div>
         </div>
         <div class="sidebar">
             <div class="sidebar-title"><b>LumooCoffee</b></div>

@@ -31,15 +31,3 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? '');
         <span>Messages</span>
     </a>
 </li>
-<li style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.08);">
-    <a href="../index.php" target="_blank" style="color: #d4a373;">
-        <i class="fas fa-external-link-alt sidebar-fa-icon"></i>
-        <span>Live Store</span>
-    </a>
-</li>
-<li>
-    <a href="../logout.php" style="color: #ff9b9b;">
-        <i class="fas fa-sign-out-alt sidebar-fa-icon"></i>
-        <span>Logout</span>
-    </a>
-</li>

@@ -46,8 +46,11 @@ $produk = get_admin_products($conn);
     <div class="wrapper">
         <div class="header">
             <div><i class="fas fa-bars" style="margin-right: 15px; cursor: pointer; color: #382814;"></i> Product Catalog</div>
-            <div style="font-size: 14px; font-weight: 600; color: #8e6c4e;">
-                <i class="fas fa-coffee"></i> Total: <strong><?php echo count($produk); ?></strong> Products
+            <div class="header-right">
+                <div style="font-size: 14px; font-weight: 600; color: #8e6c4e;">
+                    <i class="fas fa-coffee"></i> Total: <strong><?php echo count($produk); ?></strong> Products
+                </div>
+                <?php include 'header_profile.php'; ?>
             </div>
         </div>
         <div class="sidebar">

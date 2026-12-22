@@ -17,8 +17,11 @@ $kategori = get_admin_categories($conn);
     <div class="wrapper">
         <div class="header">
             <div><i class="fas fa-bars" style="margin-right: 15px; cursor: pointer; color: #382814;"></i> Menu Categories</div>
-            <div style="font-size: 14px; font-weight: 600; color: #8e6c4e;">
-                <i class="fas fa-tags"></i> Total: <strong><?php echo count($kategori); ?></strong> Categories
+            <div class="header-right">
+                <div style="font-size: 14px; font-weight: 600; color: #8e6c4e;">
+                    <i class="fas fa-tags"></i> Total: <strong><?php echo count($kategori); ?></strong> Categories
+                </div>
+                <?php include 'header_profile.php'; ?>
             </div>
         </div>
 
