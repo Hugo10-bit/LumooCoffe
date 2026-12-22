@@ -298,15 +298,14 @@ body {
 
 .card {
   background: var(--card-bg);
-  backdrop-filter: blur(20px);
   border-radius: 20px;
-  padding: 30px;
+  padding: 26px;
   box-shadow: var(--card-shadow);
   display: flex;
   align-items: center;
-  gap: 25px;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  border: 1px solid rgba(255,255,255,0.5);
+  gap: 20px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid #ece5dc;
 }
 
 .card:hover {
@@ -348,11 +347,9 @@ body {
 .admin-card {
   background: var(--card-bg);
   border-radius: 20px;
-  padding: 30px;
+  padding: 26px;
   box-shadow: var(--card-shadow);
-  overflow-x: auto;
-  border: 1px solid rgba(255,255,255,0.5);
-  backdrop-filter: blur(10px);
+  border: 1px solid #ece5dc;
 }
 
 .table1 {
@@ -362,36 +359,36 @@ body {
 }
 
 .table1 tr th {
-  background: rgba(248,249,252,0.8);
+  background: #f8f5f0;
   color: var(--text-muted);
-  padding: 16px 20px;
+  padding: 13px 12px;
   text-align: left;
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: 700;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.6px;
   border-bottom: 2px solid var(--border-color);
+  white-space: nowrap;
 }
 
 .table1 tr th:first-child { border-top-left-radius: 12px; }
 .table1 tr th:last-child { border-top-right-radius: 12px; }
 
 .table1 tr td {
-  padding: 18px 20px;
+  padding: 14px 12px;
   border-bottom: 1px solid var(--border-color);
   text-align: left;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--text-main);
   vertical-align: middle;
 }
 
 .table1 tbody tr {
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .table1 tbody tr:hover {
-  background-color: rgba(142,108,78,0.03);
-  transform: scale(1.002);
+  background-color: rgba(142,108,78,0.04);
 }
 
 /* admin forms */
@@ -942,8 +939,25 @@ body.sidebar-open .sidebar-backdrop {
 
 .table-responsive {
   width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: visible;
+}
+
+@media (max-width: 1360px) and (min-width: 1025px) {
+  .admin-card {
+    padding: 20px 16px;
+  }
+  .table1 tr th,
+  .table1 tr td {
+    padding: 11px 8px;
+    font-size: 13px;
+  }
+  .action-links {
+    gap: 5px;
+  }
+  .action-links a {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
 }
 
 .card-header-flex {
@@ -1541,19 +1555,74 @@ body.sidebar-open {
     border-radius: 14px;
   }
 
-  .table1 {
-    min-width: 600px;
+  /* Transform admin tables into stacked vertical cards on mobile/tablet (zero horizontal scrollbar) */
+  .table1,
+  .table1 tbody,
+  .table1 tr,
+  .table1 td {
+    display: block;
+    width: 100%;
   }
 
-  .table1 tr th,
-  .table1 tr td {
-    padding: 11px 10px;
-    font-size: 13px;
-    white-space: nowrap;
+  .table1 thead {
+    display: none;
+  }
+
+  .table1 tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .table1 tbody tr {
+    background: #faf7f2;
+    border: 1px solid #e6dfd7;
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  .table1 tbody tr td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #e6dfd7;
+    font-size: 14px;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .table1 tbody tr td:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+
+  .table1 tbody tr td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #5a5048;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .table1 tbody tr td[colspan] {
+    display: block;
+    text-align: center;
+    border-bottom: none;
+  }
+
+  .table1 tbody tr td[colspan]::before {
+    display: none;
   }
 
   .action-links {
     gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .action-links a,

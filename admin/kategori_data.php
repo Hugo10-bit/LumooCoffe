@@ -81,19 +81,19 @@ $kategori = get_admin_categories($conn);
                           }
                   ?>
                   <tr>
-                    <td><strong><?php echo $no++; ?></strong></td>
-                    <td>
+                    <td data-label="No."><strong><?php echo $no++; ?></strong></td>
+                    <td data-label="Icon">
                       <div class="cat-icon-circle <?php echo $pillClass; ?>">
                         <i class="fas <?php echo $icon; ?>"></i>
                       </div>
                     </td>
-                    <td>
+                    <td data-label="Category Name">
                       <span class="cat-name-highlight"><?php echo $catName; ?></span>
                     </td>
-                    <td>
+                    <td data-label="Category ID">
                       <code style="background:#f1ede8; padding:3px 8px; border-radius:6px; color:#5c3a22; font-weight:700;">#<?php echo htmlspecialchars($row['category_id']); ?></code>
                     </td>
-                    <td style="text-align: right;">
+                    <td data-label="Action" style="text-align: right;">
                       <div class="action-links" style="justify-content: flex-end;">
                         <a class="edit" href="kategori_edit.php?id=<?php echo $row['category_id']; ?>"><i class="fas fa-edit"></i> Edit</a>
                         <a class="delete" href="hapus_proses.php?idk=<?php echo $row['category_id']; ?>"><i class="fas fa-trash-alt"></i> Delete</a>

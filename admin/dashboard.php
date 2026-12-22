@@ -176,7 +176,7 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
                                         }
                                     ?>
                                     <tr>
-                                        <td>
+                                        <td data-label="Item">
                                             <div class="product-thumb-wrapper" style="width: 44px; height: 44px;">
                                                 <img src="../produk/<?php echo htmlspecialchars($row['product_image']); ?>" 
                                                      alt="<?php echo htmlspecialchars($row['product_name']); ?>"
@@ -184,28 +184,28 @@ $admin_display_name = htmlspecialchars($user_row["admin_name"] ?? $user_row["nam
                                                      onerror="this.onerror=null; this.src='../img/poster.jpeg';">
                                             </div>
                                         </td>
-                                        <td>
+                                        <td data-label="Product">
                                             <div style="font-weight: 800; color: #20160f; font-size: 14px;">
                                                 <?php echo htmlspecialchars($row['product_name']); ?>
                                             </div>
-                                            <span style="font-size: 12px; color: #7f8c8d;">
+                                            <span style="font-size: 12px; color: #5a5048;">
                                                 <?php echo htmlspecialchars(mb_strimwidth($row['product_description'] ?? '', 0, 36, '...')); ?>
                                             </span>
                                         </td>
-                                        <td>
+                                        <td data-label="Category">
                                             <span class="cat-pill <?php echo $pillClass; ?>"><?php echo $catName; ?></span>
                                         </td>
-                                        <td>
+                                        <td data-label="Price">
                                             <strong style="color: #382814;">Rp <?php echo number_format($row['product_price'], 0, ',', '.'); ?></strong>
                                         </td>
-                                        <td>
+                                        <td data-label="Status">
                                             <?php if (!empty($row['is_bestseller'])): ?>
                                                 <span class="badge-bs" style="font-size: 11px;"><i class="fas fa-star"></i> Best Seller</span>
                                             <?php else: ?>
                                                 <span class="status-pill status-active" style="font-size: 11px;">Active</span>
                                             <?php endif; ?>
                                         </td>
-                                        <td style="text-align: right;">
+                                        <td data-label="Action" style="text-align: right;">
                                             <a href="produk_edit.php?id=<?php echo $row['product_id']; ?>" class="action-btn-mini" title="Edit Product">
                                                 <i class="fas fa-pencil-alt"></i>
                                             </a>

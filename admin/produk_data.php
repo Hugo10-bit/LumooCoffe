@@ -113,8 +113,8 @@ $produk = get_admin_products($conn);
                                 }
                         ?>
                         <tr>
-                            <td><strong><?php echo $no++; ?></strong></td>
-                            <td>
+                            <td data-label="No"><strong><?php echo $no++; ?></strong></td>
+                            <td data-label="Image">
                                 <div class="product-thumb-wrapper">
                                     <img src="../produk/<?php echo htmlspecialchars($row['product_image']); ?>" 
                                          alt="<?php echo htmlspecialchars($row['product_name']); ?>"
@@ -122,35 +122,35 @@ $produk = get_admin_products($conn);
                                          onerror="this.onerror=null; this.src='../img/poster.jpeg';">
                                 </div>
                             </td>
-                            <td>
-                                <strong style="color: #20160f; font-size: 15px;"><?php echo htmlspecialchars($row['product_name']); ?></strong>
+                            <td data-label="Product">
+                                <strong style="color: #20160f; font-size: 14px;"><?php echo htmlspecialchars($row['product_name']); ?></strong>
                             </td>
-                            <td>
+                            <td data-label="Category">
                                 <span class="cat-pill <?php echo $pillClass; ?>"><?php echo $catName; ?></span>
                             </td>
-                            <td>
+                            <td data-label="Description">
                                 <span class="prod-desc-text" title="<?php echo htmlspecialchars($row['product_description']); ?>">
                                     <?php echo htmlspecialchars(mb_strimwidth($row['product_description'], 0, 48, '...')); ?>
                                 </span>
                             </td>
-                            <td>
+                            <td data-label="Price">
                                 <span class="price-text">Rp <?php echo number_format($row['product_price'], 0, ',', '.'); ?></span>
                             </td>
-                            <td>
+                            <td data-label="Status">
                                 <?php if (($row['product_status'] ?? 1) == 1): ?>
                                     <span class="status-pill status-active"><i class="fas fa-check-circle"></i> Active</span>
                                 <?php else: ?>
                                     <span class="status-pill status-inactive"><i class="fas fa-times-circle"></i> Inactive</span>
                                 <?php endif; ?>
                             </td>
-                            <td>
+                            <td data-label="Spotlight">
                                 <?php if (!empty($row['is_bestseller'])): ?>
                                     <span class="badge-bs"><i class="fas fa-star"></i> Best Seller</span>
                                 <?php else: ?>
                                     <span class="badge-normal">-</span>
                                 <?php endif; ?>
                             </td>
-                            <td style="text-align: right;">
+                            <td data-label="Actions" style="text-align: right;">
                                 <div class="action-links" style="justify-content: flex-end;">
                                     <?php if (!empty($row['is_bestseller'])): ?>
                                         <a class="bs-on" href="produk_data.php?toggle_bs=<?php echo $row['product_id']; ?>"><i class="fas fa-star"></i> Active</a>
