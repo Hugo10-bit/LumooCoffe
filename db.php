@@ -19,6 +19,7 @@
     // Konfigurasi koneksi database MySQL
     $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
     $isLocal = str_starts_with($host, 'localhost') || str_starts_with($host, '127.0.0.1');
+    $isVercel = (bool)(getenv('VERCEL') ?: ($_ENV['VERCEL'] ?? ($_SERVER['VERCEL'] ?? false)));
 
     // 1. Prioritaskan Environment Variables jika ada (untuk Vercel/Railway/Cloud Hosting)
     $envHost = getenv('DB_HOST') ?: ($_ENV['DB_HOST'] ?? null);
@@ -29,6 +30,7 @@
 
     $conn = false;
     $db_error = '';
+    $shouldConnect = true;
 
     if ($envHost && $envUser && $envName) {
         $hostname = $envHost;
@@ -42,6 +44,11 @@
         $password = '';
         $dbname   = 'lumoo_coffe';
         $port     = 3306;
+    } elseif ($isVercel) {
+        // Jangan coba konek ke sql105.infinityfree.com dari Vercel (diblokir remote / bikin timeout 504).
+        // Langsung gunakan mode fallback (data.php) kecuali env DB_HOST diatur di Vercel.
+        $shouldConnect = false;
+        $db_error = 'Cloud database environment variables not configured';
     } else {
         $hostname = 'sql105.infinityfree.com';
         $username = 'if0_42054865';
@@ -50,14 +57,22 @@
         $port     = 3306;
     }
 
-    try {
-        $conn = @mysqli_connect($hostname, $username, $password, $dbname, $port);
-        if (!$conn) {
-            $db_error = mysqli_connect_error();
+    if ($shouldConnect) {
+        try {
+            $mysqli = mysqli_init();
+            if ($mysqli) {
+                @mysqli_options($mysqli, MYSQLI_OPT_CONNECT_TIMEOUT, 3);
+                if (@mysqli_real_connect($mysqli, $hostname, $username, $password, $dbname, $port)) {
+                    $conn = $mysqli;
+                } else {
+                    $conn = false;
+                    $db_error = mysqli_connect_error();
+                }
+            }
+        } catch (\Throwable $e) {
+            $conn = false;
+            $db_error = $e->getMessage();
         }
-    } catch (\Throwable $e) {
-        $conn = false;
-        $db_error = $e->getMessage();
     }
 
     require_once __DIR__ . '/data.php';

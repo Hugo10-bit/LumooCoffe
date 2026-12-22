@@ -73,8 +73,10 @@
         </div>
 
         <?php
-          $admin = mysqli_query($conn, "SELECT * FROM tb_admin WHERE level = 'admin' ORDER BY admin_id ASC LIMIT 1");
-          $a = mysqli_fetch_object($admin);
+          $admin = $conn ? mysqli_query($conn, "SELECT * FROM tb_admin WHERE level = 'admin' ORDER BY admin_id ASC LIMIT 1") : false;
+          $a = ($admin && mysqli_num_rows($admin) > 0) ? mysqli_fetch_object($admin) : null;
+          $adminEmail = $a ? htmlspecialchars($a->email) : 'lumoo_coffee@gmail.com';
+          $adminTelpon = $a ? htmlspecialchars($a->telpon) : '081234567890';
         ?>
 
         <div class="contact-card">
@@ -83,7 +85,7 @@
           </div>
           <div>
             <p class="contact-label">Email</p>
-            <p class="contact-detail"><?php echo $a->email ?></p>
+            <p class="contact-detail"><?php echo $adminEmail; ?></p>
           </div>
         </div>
 
@@ -93,7 +95,7 @@
           </div>
           <div>
             <p class="contact-label">Telephone/WhatsApp</p>
-            <p class="contact-detail"><?php echo $a->telpon ?></p>
+            <p class="contact-detail"><?php echo $adminTelpon; ?></p>
           </div>
         </div>
 
@@ -133,25 +135,29 @@
 
           <?php
             if(isset($_POST['submit'])){
-              // 1. Ambil data pesan yang diketik pelanggan dari form kontak
-              $nama    = mysqli_real_escape_string($conn, $_POST['nama']);
-              $email   = mysqli_real_escape_string($conn, $_POST['email']);
-              $telepon = mysqli_real_escape_string($conn, $_POST['telepon']);
-              $pesan   = mysqli_real_escape_string($conn, $_POST['pesan']);
-
-              // 2. Simpan pesan tersebut ke tabel tb_message di database
-              $insert = mysqli_query($conn, "INSERT INTO tb_message (nama, email, telepon, pesan) VALUES (
-                '$nama',
-                '$email',
-                '$telepon',
-                '$pesan'
-              )");
-
-              // 3. Tampilkan notifikasi sukses atau gagal
-              if($insert){
-                echo '<script>alert("Message sent successfully! Thank you."); window.location="contact_user.php";</script>';
+              if (!$conn) {
+                echo '<script>alert("Message received! (Cloud preview mode - database not connected yet)"); window.location="contact_user.php";</script>';
               } else {
-                echo 'Failed to send message: ' . mysqli_error($conn);
+                // 1. Ambil data pesan yang diketik pelanggan dari form kontak
+                $nama    = mysqli_real_escape_string($conn, $_POST['nama']);
+                $email   = mysqli_real_escape_string($conn, $_POST['email']);
+                $telepon = mysqli_real_escape_string($conn, $_POST['telepon']);
+                $pesan   = mysqli_real_escape_string($conn, $_POST['pesan']);
+
+                // 2. Simpan pesan tersebut ke tabel tb_message di database
+                $insert = mysqli_query($conn, "INSERT INTO tb_message (nama, email, telepon, pesan) VALUES (
+                  '$nama',
+                  '$email',
+                  '$telepon',
+                  '$pesan'
+                )");
+
+                // 3. Tampilkan notifikasi sukses atau gagal
+                if($insert){
+                  echo '<script>alert("Message sent successfully! Thank you."); window.location="contact_user.php";</script>';
+                } else {
+                  echo 'Failed to send message: ' . htmlspecialchars(mysqli_error($conn));
+                }
               }
             }
           ?>
@@ -180,11 +186,12 @@
           <h4>Menus</h4>
           <ul>
             <?php
-              $ft_kategori = mysqli_query($conn, "SELECT * FROM tb_category ORDER BY FIELD(category_name, 'Coffee', 'Non Coffee', 'Sweet', 'Light') ASC, category_id ASC");
-              while($fk = mysqli_fetch_array($ft_kategori)){
+              $ft_kategori = get_app_categories($conn);
+              if (!empty($ft_kategori)) {
+                foreach ($ft_kategori as $fk) {
             ?>
-              <li><a href="ourmenu_user.php?kat=<?php echo $fk['category_id'] ?>"><?php echo $fk['category_name'] ?></a></li>
-            <?php } ?>
+              <li><a href="ourmenu_user.php?kat=<?php echo $fk['category_id'] ?>"><?php echo htmlspecialchars($fk['category_name']) ?></a></li>
+            <?php } } ?>
           </ul>
         </div>
       </div>

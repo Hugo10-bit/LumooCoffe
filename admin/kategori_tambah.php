@@ -1,4 +1,26 @@
-<?php include 'session.php'; ?>
+<?php
+include 'session.php';
+
+$form_error = '';
+if (isset($_POST['submit'])) {
+    $nama = ucwords(trim($_POST['nama'] ?? ''));
+
+    if (!$conn) {
+        header('Location: kategori_data.php?notif=demo_mode');
+        exit;
+    }
+
+    $stmt = mysqli_prepare($conn, "INSERT INTO tb_category (category_name) VALUES (?)");
+    mysqli_stmt_bind_param($stmt, 's', $nama);
+
+    if (mysqli_stmt_execute($stmt)) {
+        header('Location: kategori_data.php?notif=tambah_sukses');
+        exit;
+    } else {
+        $form_error = 'Failed to add category: ' . mysqli_error($conn);
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,26 +62,9 @@
                         <a href="kategori_data.php" style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none; background:#f1ede8; color:#5c3a22; font-weight:700; padding:12px 24px; border-radius:10px; font-size:14px;">Cancel</a>
                     </fieldset>
                 </form>
-                <?php
-                    if(isset($_POST['submit'])){
-                        $nama = ucwords(trim($_POST['nama']));
-
-                        if (!$conn) {
-                            header('Location: kategori_data.php?notif=demo_mode');
-                            exit;
-                        }
-
-                        $stmt = mysqli_prepare($conn, "INSERT INTO tb_category (category_name) VALUES (?)");
-                        mysqli_stmt_bind_param($stmt, 's', $nama);
-
-                        if(mysqli_stmt_execute($stmt)){
-                            header('Location: kategori_data.php?notif=tambah_sukses');
-                            exit;
-                        }else{
-                            echo 'failed '.htmlspecialchars(mysqli_error($conn));
-                        }
-                    }
-                    ?>
+                <?php if ($form_error !== ''): ?>
+                    <p style="color:#dc2626; margin-top:12px; font-weight:600;"><?php echo htmlspecialchars($form_error); ?></p>
+                <?php endif; ?>
             </div>
         </div>
     </div>

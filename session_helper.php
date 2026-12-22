@@ -2,6 +2,16 @@
 // Cookie-based session persistence for Serverless / Cloud environments
 define('LUMOO_AUTH_SECRET', 'lumoo_coffee_jwt_secret_token_2026_xyz');
 
+function lumoo_is_https() {
+    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
+        return true;
+    }
+    if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https') {
+        return true;
+    }
+    return false;
+}
+
 function lumoo_save_auth_cookie($id, $level, $nama) {
     $payload = json_encode([
         'id'    => $id,
@@ -11,7 +21,13 @@ function lumoo_save_auth_cookie($id, $level, $nama) {
     ]);
     $sig = hash_hmac('sha256', $payload, LUMOO_AUTH_SECRET);
     $val = base64_encode($payload . '::' . $sig);
-    setcookie('lumoo_auth', $val, time() + 86400 * 7, '/', '', false, true);
+    setcookie('lumoo_auth', $val, [
+        'expires'  => time() + 86400 * 7,
+        'path'     => '/',
+        'secure'   => lumoo_is_https(),
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
 }
 
 function lumoo_restore_auth_session() {
@@ -37,7 +53,13 @@ function lumoo_restore_auth_session() {
 }
 
 function lumoo_clear_auth_cookie() {
-    setcookie('lumoo_auth', '', time() - 42000, '/', '', false, true);
+    setcookie('lumoo_auth', '', [
+        'expires'  => time() - 42000,
+        'path'     => '/',
+        'secure'   => lumoo_is_https(),
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
     if (isset($_COOKIE['lumoo_auth'])) {
         unset($_COOKIE['lumoo_auth']);
     }

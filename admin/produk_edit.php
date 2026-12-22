@@ -24,6 +24,60 @@ if (!$p) {
 }
 
 $kategori_list = get_app_categories($conn);
+
+$form_error = '';
+if (isset($_POST['submit'])) {
+    if (!$conn) {
+        header('Location: produk_data.php?notif=demo_mode');
+        exit;
+    }
+
+    // 1. Ambil data dari form
+    $kategori  = (int) ($_POST['kategori'] ?? 0);
+    $nama      = trim($_POST['nama'] ?? '');
+    $harga     = (int) preg_replace('/\D/', '', $_POST['harga'] ?? '');
+    $deskripsi = trim($_POST['deskripsi'] ?? '');
+    $status    = ((int) ($_POST['status'] ?? 1)) === 1 ? 1 : 0;
+    $namagambar = $p->product_image; // default: pakai foto lama
+    $upload_ok  = true;
+
+    // 2. Jika admin meng-upload gambar baru
+    if (!empty($_FILES['gambar']['name'])) {
+        $tmp_name = $_FILES['gambar']['tmp_name'];
+        $ext      = strtolower(pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION));
+        $tipe_diizinkan = array('jpg', 'jpeg', 'png', 'gif', 'webp');
+
+        if (!in_array($ext, $tipe_diizinkan) || !is_uploaded_file($tmp_name) || @getimagesize($tmp_name) === false) {
+            $form_error = 'File format not allowed.';
+            $upload_ok = false;
+        } else {
+            $newname = 'produk_' . time() . '.' . $ext;
+            if (move_uploaded_file($tmp_name, '../produk/' . $newname)) {
+                $old = __DIR__ . '/../produk/' . basename($p->product_image);
+                if ($p->product_image !== '' && is_file($old)) {
+                    @unlink($old);
+                }
+                $namagambar = $newname;
+            }
+        }
+    }
+
+    // 3. Update data produk
+    if ($upload_ok) {
+        $stmt = mysqli_prepare($conn, "UPDATE tb_product SET
+            category_id = ?, product_name = ?, product_price = ?,
+            product_description = ?, product_image = ?, product_status = ?
+            WHERE product_id = ?");
+        mysqli_stmt_bind_param($stmt, 'isissii', $kategori, $nama, $harga, $deskripsi, $namagambar, $status, $p->product_id);
+
+        if (mysqli_stmt_execute($stmt)) {
+            header('Location: produk_data.php?notif=edit_sukses');
+            exit;
+        } else {
+            $form_error = 'Failed to update product: ' . mysqli_error($conn);
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -103,60 +157,9 @@ $kategori_list = get_app_categories($conn);
                     </fieldset>
                 </form>
 
-                <?php
-                if (isset($_POST['submit'])) {
-                    if (!$conn) {
-                        echo '<script>alert("Notice: Database cloud belum terhubung. Mode pratinjau aktif."); window.location="produk_data.php"</script>';
-                        exit;
-                    }
-
-                    // 1. Ambil data dari form
-                    $kategori  = (int) $_POST['kategori'];
-                    $nama      = trim($_POST['nama']);
-                    $harga     = (int) preg_replace('/\D/', '', $_POST['harga']);
-                    $deskripsi = trim($_POST['deskripsi']);
-                    $status    = ((int) $_POST['status']) === 1 ? 1 : 0;
-                    $namagambar = $p->product_image; // default: pakai foto lama
-                    $upload_ok  = true;
-
-                    // 2. Jika admin meng-upload gambar baru
-                    if (!empty($_FILES['gambar']['name'])) {
-                        $tmp_name = $_FILES['gambar']['tmp_name'];
-                        $ext      = strtolower(pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION));
-                        $tipe_diizinkan = array('jpg', 'jpeg', 'png', 'gif', 'webp');
-
-                        if (!in_array($ext, $tipe_diizinkan) || !is_uploaded_file($tmp_name) || @getimagesize($tmp_name) === false) {
-                            echo '<script>alert("File format not allowed")</script>';
-                            $upload_ok = false;
-                        } else {
-                            $newname = 'produk_' . time() . '.' . $ext;
-                            if (move_uploaded_file($tmp_name, '../produk/' . $newname)) {
-                                $old = __DIR__ . '/../produk/' . basename($p->product_image);
-                                if ($p->product_image !== '' && is_file($old)) {
-                                    @unlink($old);
-                                }
-                                $namagambar = $newname;
-                            }
-                        }
-                    }
-
-                    // 3. Update data produk
-                    if ($upload_ok) {
-                        $stmt = mysqli_prepare($conn, "UPDATE tb_product SET
-                            category_id = ?, product_name = ?, product_price = ?,
-                            product_description = ?, product_image = ?, product_status = ?
-                            WHERE product_id = ?");
-                        mysqli_stmt_bind_param($stmt, 'isissii', $kategori, $nama, $harga, $deskripsi, $namagambar, $status, $p->product_id);
-
-                        if (mysqli_stmt_execute($stmt)) {
-                            echo '<script>alert("Data updated successfully")</script>';
-                            echo '<script>window.location="produk_data.php"</script>';
-                        } else {
-                            echo 'failed ' . htmlspecialchars(mysqli_error($conn));
-                        }
-                    }
-                }
-                ?>
+                <?php if ($form_error !== ''): ?>
+                    <p style="color:#dc2626; margin-top:12px; font-weight:600;"><?php echo htmlspecialchars($form_error); ?></p>
+                <?php endif; ?>
             </div>
         </div>
     </div>

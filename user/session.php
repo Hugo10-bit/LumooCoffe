@@ -6,6 +6,7 @@ include_once __DIR__ . '/../db.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+lumoo_restore_auth_session();
 
 // 3. Jangan simpan halaman di cache browser, supaya setelah logout tombol Back tidak menampilkan halaman lama
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');

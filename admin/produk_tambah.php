@@ -1,6 +1,48 @@
 <?php 
 include('session.php'); 
 $kategori_list = get_app_categories($conn);
+
+$form_error = '';
+if (isset($_POST['submit'])) {
+    if (!$conn) {
+        header('Location: produk_data.php?notif=demo_mode');
+        exit;
+    }
+
+    // 1. Ambil data dari form
+    $kategori  = (int) ($_POST['kategori'] ?? 0);
+    $nama      = trim($_POST['nama'] ?? '');
+    $harga     = (int) preg_replace('/\D/', '', $_POST['harga'] ?? '');
+    $deskripsi = trim($_POST['deskripsi'] ?? '');
+    $status    = ((int) ($_POST['status'] ?? 1)) === 1 ? 1 : 0;
+
+    // 2. Validasi file gambar (ekstensi + isi file benar-benar gambar)
+    $filename = $_FILES['gambar']['name'] ?? '';
+    $tmp_name = $_FILES['gambar']['tmp_name'] ?? '';
+    $ext      = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+    $tipe_diizinkan = array('jpg', 'jpeg', 'png', 'gif', 'webp');
+
+    if (!in_array($ext, $tipe_diizinkan) || !is_uploaded_file($tmp_name) || @getimagesize($tmp_name) === false) {
+        $form_error = 'File format not allowed.';
+    } else {
+        // 3. Simpan file dengan nama unik
+        $newname = 'produk_' . time() . '.' . $ext;
+        move_uploaded_file($tmp_name, '../produk/' . $newname);
+
+        // 4. Simpan data produk ke database
+        $stmt = mysqli_prepare($conn, "INSERT INTO tb_product
+            (category_id, product_name, product_price, product_description, product_image, product_status)
+            VALUES (?, ?, ?, ?, ?, ?)");
+        mysqli_stmt_bind_param($stmt, 'isissi', $kategori, $nama, $harga, $deskripsi, $newname, $status);
+
+        if (mysqli_stmt_execute($stmt)) {
+            header('Location: produk_data.php?notif=tambah_sukses');
+            exit;
+        } else {
+            $form_error = 'Failed to add product: ' . mysqli_error($conn);
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -74,48 +116,9 @@ $kategori_list = get_app_categories($conn);
                     </fieldset>
                 </form>
 
-                <?php
-                if (isset($_POST['submit'])) {
-                    if (!$conn) {
-                        header('Location: produk_data.php?notif=demo_mode');
-                        exit;
-                    }
-
-                    // 1. Ambil data dari form
-                    $kategori  = (int) $_POST['kategori'];
-                    $nama      = trim($_POST['nama']);
-                    $harga     = (int) preg_replace('/\D/', '', $_POST['harga']);
-                    $deskripsi = trim($_POST['deskripsi']);
-                    $status    = ((int) $_POST['status']) === 1 ? 1 : 0;
-
-                    // 2. Validasi file gambar (ekstensi + isi file benar-benar gambar)
-                    $filename = $_FILES['gambar']['name'];
-                    $tmp_name = $_FILES['gambar']['tmp_name'];
-                    $ext      = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-                    $tipe_diizinkan = array('jpg', 'jpeg', 'png', 'gif', 'webp');
-
-                    if (!in_array($ext, $tipe_diizinkan) || !is_uploaded_file($tmp_name) || @getimagesize($tmp_name) === false) {
-                        echo '<script>alert("File format not allowed")</script>';
-                    } else {
-                        // 3. Simpan file dengan nama unik
-                        $newname = 'produk_' . time() . '.' . $ext;
-                        move_uploaded_file($tmp_name, '../produk/' . $newname);
-
-                        // 4. Simpan data produk ke database
-                        $stmt = mysqli_prepare($conn, "INSERT INTO tb_product
-                            (category_id, product_name, product_price, product_description, product_image, product_status)
-                            VALUES (?, ?, ?, ?, ?, ?)");
-                        mysqli_stmt_bind_param($stmt, 'isissi', $kategori, $nama, $harga, $deskripsi, $newname, $status);
-
-                        if (mysqli_stmt_execute($stmt)) {
-                            header('Location: produk_data.php?notif=tambah_sukses');
-                            exit;
-                        } else {
-                            echo 'failed ' . htmlspecialchars(mysqli_error($conn));
-                        }
-                    }
-                }
-                ?>
+                <?php if ($form_error !== ''): ?>
+                    <p style="color:#dc2626; margin-top:12px; font-weight:600;"><?php echo htmlspecialchars($form_error); ?></p>
+                <?php endif; ?>
 
             </div>
         </div>

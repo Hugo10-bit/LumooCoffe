@@ -23,6 +23,26 @@ if (!$k) {
     header('Location: kategori_data.php');
     exit;
 }
+
+$form_error = '';
+if (isset($_POST['submit'])) {
+    $nama = ucwords(trim($_POST['nama'] ?? ''));
+
+    if (!$conn) {
+        header('Location: kategori_data.php?notif=demo_mode');
+        exit;
+    }
+
+    $up = mysqli_prepare($conn, "UPDATE tb_category SET category_name = ? WHERE category_id = ?");
+    mysqli_stmt_bind_param($up, 'si', $nama, $k->category_id);
+
+    if (mysqli_stmt_execute($up)) {
+        header('Location: kategori_data.php?notif=edit_sukses');
+        exit;
+    } else {
+        $form_error = 'Failed to update category: ' . mysqli_error($conn);
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -62,26 +82,9 @@ if (!$k) {
                         <a href="kategori_data.php" style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none; background:#f1ede8; color:#5c3a22; font-weight:700; padding:12px 24px; border-radius:10px; font-size:14px;">Cancel</a>
                     </fieldset>
                 </form>
-                <?php
-                    if(isset($_POST['submit'])){
-                        $nama = ucwords(trim($_POST['nama']));
-
-                        if (!$conn) {
-                            header('Location: kategori_data.php?notif=demo_mode');
-                            exit;
-                        }
-
-                        $up = mysqli_prepare($conn, "UPDATE tb_category SET category_name = ? WHERE category_id = ?");
-                        mysqli_stmt_bind_param($up, 'si', $nama, $k->category_id);
-
-                        if(mysqli_stmt_execute($up)){
-                            header('Location: kategori_data.php?notif=edit_sukses');
-                            exit;
-                        }else{
-                            echo 'failed '.htmlspecialchars(mysqli_error($conn));
-                        }
-                    }
-                ?>
+                <?php if ($form_error !== ''): ?>
+                    <p style="color:#dc2626; margin-top:12px; font-weight:600;"><?php echo htmlspecialchars($form_error); ?></p>
+                <?php endif; ?>
             </div>
         </div>
     </div>

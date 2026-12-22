@@ -5,6 +5,7 @@ include_once __DIR__ . '/../data.php';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+lumoo_restore_auth_session();
 
 // Jangan simpan halaman admin di cache browser, supaya tombol Back setelah logout tidak menampilkan halaman lama
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');

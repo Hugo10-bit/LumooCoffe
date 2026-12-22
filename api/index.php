@@ -15,18 +15,32 @@ $uri = rawurldecode($uri);
 $uri = ltrim($uri, '/');
 
 if ($uri === '' || $uri === 'index.php') {
+    $_SERVER['PHP_SELF'] = '/index.php';
+    $_SERVER['SCRIPT_NAME'] = '/index.php';
     chdir($rootDir);
     require $rootDir . '/index.php';
     exit;
 }
 
+if ($uri === 'admin' || $uri === 'admin/') {
+    header('Location: /admin/dashboard.php');
+    exit;
+}
+
+if ($uri === 'user' || $uri === 'user/') {
+    header('Location: /user/dashboard_user.php');
+    exit;
+}
+
 $targetFile = realpath($rootDir . '/' . $uri);
 
-// Prevent directory traversal attacks
-if ($targetFile && str_starts_with($targetFile, $rootDir) && is_file($targetFile)) {
+// Prevent recursive self-include and directory traversal attacks
+if ($targetFile && $targetFile !== __FILE__ && str_starts_with($targetFile, $rootDir) && is_file($targetFile)) {
     $ext = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
     
     if ($ext === 'php') {
+        $_SERVER['PHP_SELF'] = '/' . $uri;
+        $_SERVER['SCRIPT_NAME'] = '/' . $uri;
         chdir(dirname($targetFile));
         require $targetFile;
         exit;

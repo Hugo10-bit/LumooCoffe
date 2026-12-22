@@ -1,6 +1,9 @@
 <?php
 include 'db.php';
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+lumoo_restore_auth_session();
 
 // Sudah login? Tidak perlu daftar lagi
 if (!empty($_SESSION['status_login'])) {
@@ -18,7 +21,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['user'] ?? '');
     $password = $_POST['pass'] ?? '';
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (!$conn) {
+        $error = 'Cloud database is not connected yet (demo mode). Please use the demo login credentials.';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Please enter a valid email address.';
     } else {
         // Cek apakah username sudah dipakai

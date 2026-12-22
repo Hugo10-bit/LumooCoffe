@@ -117,25 +117,29 @@
 
           <?php 
             if(isset($_POST['submit'])){
-              // 1. Ambil data pesan yang diketik pelanggan dari form kontak
-              $nama    = mysqli_real_escape_string($conn, $_POST['nama']);
-              $email   = mysqli_real_escape_string($conn, $_POST['email']);
-              $telepon = mysqli_real_escape_string($conn, $_POST['telepon']);
-              $pesan   = mysqli_real_escape_string($conn, $_POST['pesan']);
-
-              // 2. Simpan pesan tersebut ke tabel tb_message di database
-              $insert = mysqli_query($conn, "INSERT INTO tb_message (nama, email, telepon, pesan) VALUES (
-                '$nama',
-                '$email',
-                '$telepon',
-                '$pesan'
-              )");
-
-              // 3. Tampilkan notifikasi sukses atau gagal
-              if($insert){
-                echo '<script>alert("Message sent successfully! Thank you."); window.location="contact.php";</script>';
+              if (!$conn) {
+                echo '<script>alert("Message received! (Cloud preview mode - database not connected yet)"); window.location="contact.php";</script>';
               } else {
-                echo 'Failed to send message: ' . mysqli_error($conn);
+                // 1. Ambil data pesan yang diketik pelanggan dari form kontak
+                $nama    = mysqli_real_escape_string($conn, $_POST['nama']);
+                $email   = mysqli_real_escape_string($conn, $_POST['email']);
+                $telepon = mysqli_real_escape_string($conn, $_POST['telepon']);
+                $pesan   = mysqli_real_escape_string($conn, $_POST['pesan']);
+
+                // 2. Simpan pesan tersebut ke tabel tb_message di database
+                $insert = mysqli_query($conn, "INSERT INTO tb_message (nama, email, telepon, pesan) VALUES (
+                  '$nama',
+                  '$email',
+                  '$telepon',
+                  '$pesan'
+                )");
+
+                // 3. Tampilkan notifikasi sukses atau gagal
+                if($insert){
+                  echo '<script>alert("Message sent successfully! Thank you."); window.location="contact.php";</script>';
+                } else {
+                  echo 'Failed to send message: ' . htmlspecialchars(mysqli_error($conn));
+                }
               }
             }
           ?>
